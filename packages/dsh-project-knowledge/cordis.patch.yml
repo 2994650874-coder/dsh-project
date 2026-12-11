@@ -1,0 +1,27 @@
+# dsh-project-knowledge bundle patch: two host plugin rows, in dependency order.
+#
+# The engine row registers the `projectKnowledge` service (storage, chunking,
+# embeddings, retrieval). The tools row registers the eight `projectKnowledge_*`
+# model tools, and needs the engine to already exist.
+#
+# Both rows are shipped BY this package, built from the upstream `dsh-knowledge`
+# sources kept under `src/` here. That layout is deliberate: an upstream update is
+# diffed and merged file by file rather than re-derived, and the upstream plugin
+# can be uninstalled without taking the engine, the tools or the panel with it.
+#
+# The ids are prefixed `project-knowledge-`, not left as the upstream `knowledge`
+# and `tool-knowledge`. A row id is a claim on one plugin entry: if the standalone
+# `dsh-knowledge` plugin were installed beside this one, identical ids would make
+# the loader reject the pair and the Plugins page would report a conflict, even
+# though the two rows point at different code.
+#
+# Ordering matters: `project-knowledge-tools` injects `projectKnowledge`, so the
+# engine row must come first. The loader resolves by dependency anyway, but
+# declaring them in dependency order makes a broken graph obvious here rather
+# than at activation.
+- insert:
+    - id: project-knowledge-engine
+      name: '@local/dsh-project-knowledge/knowledge'
+
+    - id: project-knowledge-tools
+      name: '@local/dsh-project-knowledge/tool-knowledge'

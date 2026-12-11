@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Knowledge Tools",
+    "description": "Eight knowledge_* model tools: search, list bases, list documents, stats, read document, read evidence, reindex. Their schemas are not sent to the model at all outside a project session."
+  }
+}

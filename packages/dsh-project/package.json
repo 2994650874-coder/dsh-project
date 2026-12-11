@@ -1,0 +1,31 @@
+{
+  "name": "@local/dsh-project",
+  "version": "0.1.0",
+  "private": true,
+  "description": "把会话归入具名项目，每个项目自带根目录、指令与独立的记忆、知识区",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "locale",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@local/dsh-project-core": "0.1.0",
+    "@local/dsh-project-memory": "0.1.0",
+    "@local/dsh-project-knowledge": "0.1.0",
+    "@local/dsh-project-ui": "0.1.0"
+  },
+  "license": "AGPL-3.0-only"
+}

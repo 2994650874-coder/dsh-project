@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Knowledge",
+    "description": "Each project owns its own knowledge base: storage, chunking, embedding and retrieval all live inside the project, and the data sits in that project's container directory."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Knowledge Engine",
+    "description": "Storage, chunking, embedding and retrieval for the knowledge base. It does not know what a project is: where project data lives and which directory a project owns are both injected by the project plugin at activation."
+  }
+}

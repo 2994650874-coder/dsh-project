@@ -1,0 +1,85 @@
+# @local/dsh-project — bundle patch layer
+#
+# This package is a CARRIER bundle: it ships no service of its own. It mounts the
+# rows that make up the project feature, so the Plugins page reads as one plugin
+# ("项目") with its parts listed underneath, instead of several unrelated plugins
+# side by side.
+#
+#   1. project-core              → the project registry AND the panel half, which
+#                                  it mounts from its own `apply`; one switch
+#   2. project-memory            → project-scoped memory: versioned SQLite store,
+#                                  the three `projectMemory_*` tools, auto-recall and
+#                                  background extraction; one switch
+#   3. project-knowledge         → the whole knowledge feature: this row mounts the
+#                                  engine and the eight `projectKnowledge_*` tools
+#                                  from its own `apply`; one switch
+#
+# Three rows, three switches. Rows that shared a switch were merged into one, and
+# rows that stand alone keep their own. See 总路线图.md §二「一张图」 for the layering.
+#
+# Row 3 is shipped BY `@local/dsh-project-knowledge`, which builds it from the
+# upstream dsh-knowledge sources kept under its own `src/`. It used to point at
+# the `dsh-knowledge` package itself; that package is now only the reference
+# implementation, so the plugin can be uninstalled without taking the engine, the
+# tools or the panel with it. Keeping the upstream source layout
+# (`src/knowledge`, `src/tool-knowledge`, `src/ui`) means an upstream update is
+# diffed and merged file by file rather than re-derived.
+#
+# Row ids carry a `project-knowledge-` prefix wherever two plugins could claim the
+# same id. A duplicate id is not a merge — the loader rejects the pair and the
+# Plugins page offers to keep only one, so an id collision with the standalone
+# `dsh-knowledge` plugin (or a second copy of this bundle) would read as "these
+# two plugins conflict", which is not what the user did.
+#
+# Row order: the four `dsh-project-*` rows come first so the project feature reads
+# as one block, and the two engine rows follow because they are the machinery that
+# block drives. The loader resolves by dependency regardless; declaring it in
+# dependency order keeps a broken graph obvious here rather than at activation.
+#
+# The `ui-knowledge` row that used to sit last was removed: its module body was
+# `export function apply() {}`, so the row did nothing but add a duplicate panel
+# entry to the Plugins page.
+- insert:
+    - id: dsh-project-core
+      name: '@local/dsh-project-core'
+
+    # `dsh-project-ui` has no row: `dsh-project-core` mounts it from its `apply`.
+    # The panel's routes read the registry that row provides, so the two were never
+    # independently switchable — listing them separately promised a choice that
+    # did not exist.
+
+    # ── project memory: ENABLED ────────────────────────────────────────────
+    #
+    # The memory component owns the versioned SQLite store, the three
+    # `projectMemory_*` tools, the auto-recall pre-step fold and the background
+    # batch extraction. See 记忆库/README.md and the package's
+    # own docs.
+    #
+    # Storage lives inside the project container, beside that project's
+    # knowledge: `~/.dsh/project-container/<projectId>/memory/memory.sqlite`.
+    #
+    # It must never claim `~/.dsh/memory` — that is the name a standalone GLOBAL
+    # memory plugin takes. Every published name carries a project prefix (row id,
+    # tool names `projectMemory_*`) so it cannot collide with a global plugin.
+    #
+    # `embed` selects the optional semantic recall lane. When it is missing or
+    # unreachable, recall degrades to lexical-only and the conversation still
+    # works — semantic recall is an enhancement, never a gate.
+    #
+    # `root` is the project container; each project's memory lives at
+    # `<root>/<projectId>/memory`.
+    - id: dsh-project-memory
+      name: '@local/dsh-project-memory'
+      config:
+        root: !!js dshHomePath('project-container')
+        embed:
+          baseUrl: 'http://127.0.0.1:11434'
+          model: 'bge-m3:latest'
+
+    # One row for the whole knowledge feature. It mounts the engine and the eight
+    # `projectKnowledge_*` tools from inside its own `apply`, so switching this row
+    # off takes all three down together — which is what "the knowledge base is
+    # enabled" has to mean for the switch to be honest. The three entry points are
+    # still separate modules and can be split back into three rows here.
+    - id: dsh-project-knowledge
+      name: '@local/dsh-project-knowledge'

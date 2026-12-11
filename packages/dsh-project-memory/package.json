@@ -1,0 +1,50 @@
+{
+  "name": "@local/dsh-project-memory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Project-scoped durable memory for DeepSeek Harness: versioned SQLite store, automatic recall, agent recall tools, and background two-phase extraction, degrading to lexical recall when semantic embedding is unavailable.",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/en.json": "./locale/en.json",
+    "./locale/zh.json": "./locale/zh.json",
+    "./icon": "./icon.svg",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "build-client.mjs"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@local/dsh-project-core": "0.1.0"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "scripts": {
+    "build:client": "node build-client.mjs",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "license": "AGPL-3.0-only"
+}

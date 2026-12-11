@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Memory",
+    "description": "Cross-session memory stored per project in SQLite: automatic recall, versioned facts, conflict and archive, background two-phase extraction, degrading to lexical recall when semantic embedding is unavailable.",
+    "detail": "docs/DETAIL.md"
+  }
+}

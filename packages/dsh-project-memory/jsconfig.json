@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "paths": {
+      "@local/dsh-project-core/contracts": [
+        "../dsh-project-core/contracts.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "index.js",
+    "src/**/*.js"
+  ]
+}

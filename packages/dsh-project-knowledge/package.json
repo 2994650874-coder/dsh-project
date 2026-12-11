@@ -1,0 +1,83 @@
+{
+  "name": "@local/dsh-project-knowledge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Project-owned knowledge areas for DeepSeek Harness: the knowledge engine, its eight model tools and the browser panel, mounted inside the project feature instead of as a separate plugin.",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./knowledge": "./lib/bootstrap/knowledge.js",
+    "./tool-knowledge": "./lib/bootstrap/tool-knowledge.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/en.json": "./locale/en.json",
+    "./locale/zh.json": "./locale/zh.json",
+    "./icon": "./icon.svg",
+    "./knowledge/locale/en.json": "./knowledge/locale/en.json",
+    "./knowledge/locale/zh.json": "./knowledge/locale/zh.json",
+    "./knowledge/icon": "./icon.svg",
+    "./tool-knowledge/locale/en.json": "./tool-knowledge/locale/en.json",
+    "./tool-knowledge/locale/zh.json": "./tool-knowledge/locale/zh.json",
+    "./tool-knowledge/icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "src",
+    "build.mjs",
+    "tsconfig.json",
+    "tsconfig.build.json",
+    "cordis.patch.yml",
+    "locale",
+    "knowledge/locale",
+    "tool-knowledge/locale",
+    "docs",
+    "scripts",
+    "icon.svg"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "dependencies": {
+    "@firecrawl/anydoc": "^0.1.9",
+    "@napi-rs/canvas": "1.0.6",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.8.0",
+    "mupdf": "^1.28.0",
+    "onnxruntime-node": "1.30.0",
+    "pdf-parse": "^1.1.1",
+    "pdfjs-dist": "^4.10.38",
+    "ppu-ocv": "4.0.0",
+    "ppu-paddle-ocr": "6.4.0",
+    "tesseract.js": "7.0.0",
+    "turndown": "^7.2.4",
+    "word-extractor": "^1.0.4"
+  },
+  "peerDependencies": {
+    "@local/dsh-project-core": "0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@local/dsh-project-core": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@local/dsh-project-core": "link:../dsh-project-core",
+    "@deepseek-ai/schemastery": "3.19.0",
+    "esbuild": "0.25.12"
+  },
+  "license": "AGPL-3.0-only"
+}

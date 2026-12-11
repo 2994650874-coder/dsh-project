@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "记忆",
+    "description": "按项目以 SQLite 存放的跨会话记忆：自动召回、版本化事实、冲突与归档、后台两阶段提取，语义召回不可用时自动降级为词法。",
+    "detail": "docs/DETAIL.md"
+  }
+}

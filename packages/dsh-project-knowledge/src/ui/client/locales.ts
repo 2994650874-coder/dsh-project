@@ -1,0 +1,1297 @@
+/**
+ * Dictionary for the knowledge panel (zh / en). Keys are used as
+ * `t('nav')` through the locale service's bound translate.
+ * @module dsh-knowledge/client/locales
+ */
+
+export type KnowledgeKey =
+  | 'mineruLocalOption' | 'mineruLocalDesc' | 'mineruLocalUrl' | 'mineruLocalKey'
+  | 'mineruTier' | 'mineruFlash' | 'mineruBasic' | 'mineruStandard' | 'mineruAdvanced'
+  | 'processingTimeout' | 'structuredChunking' | 'structuredChunkingHint'
+  | 'processingInfo' | 'processingComplete' | 'processingPartial' | 'processingUnknown' | 'processingReused'
+  | 'processorCheck' | 'processorChecking' | 'processorCheckSuccess' | 'processorCheckSaved'
+  | 'loading'
+  | 'cacheDirBrowse'
+  | 'cacheDirHint'
+  | 'cacheDirMigrate'
+  | 'cacheDirMigrated'
+  | 'cacheDirMigrateNone'
+  | 'cacheDirOpen'
+  | 'cacheDirOpenUnavailable'
+  | 'cacheDirPickUnavailable'
+  | 'cacheDirSaved'
+  | 'cacheDirTitle'
+  | 'customRerankAccept'
+  | 'customRerankAdd'
+  | 'customRerankHint'
+  | 'customRerankTitle'
+  | 'hfMirror'
+  | 'hfMirrorHint'
+  | 'hfMirrorSave'
+  | 'localModelRetry'
+  | 'localWorkerIdleTimeoutMs'
+  | 'localWorkerIdleTimeoutMsHint'
+  | 'mineruApplied'
+  | 'mineruCancelTask'
+  | 'mineruConfirm'
+  | 'mineruConfirmPreparation'
+  | 'mineruCurrentInstall'
+  | 'mineruDeployBrowse'
+  | 'mineruDeployCheck'
+  | 'mineruDeployChecking'
+  | 'mineruDeployDescription'
+  | 'mineruDeployExisting'
+  | 'mineruDeployIncomplete'
+  | 'mineruDeployRoot'
+  | 'mineruDeploySpace'
+  | 'mineruDeployTitle'
+  | 'mineruDeployUnknownRuntime'
+  | 'mineruDownloadSource'
+  | 'mineruExternalCopy'
+  | 'mineruManagedPreview'
+  | 'mineruNotNow'
+  | 'mineruPrepare'
+  | 'mineruPythonSource'
+  | 'mineruPythonSourceHint'
+  | 'mineruSaveSource'
+  | 'mineruStart'
+  | 'mineruStop'
+  | 'mineruUse'
+  | 'noLocalModels'
+  | 'ocrDesc'
+  | 'ocrDownload'
+  | 'ocrRemove'
+  | 'ocrTitle'
+  | 'pythonArchitecture'
+  | 'pythonChoose'
+  | 'pythonDetect'
+  | 'pythonDetectedDetails'
+  | 'pythonEligible'
+  | 'pythonLimited'
+  | 'pythonManualHint'
+  | 'pythonMissing'
+  | 'pythonOtherDetected'
+  | 'pythonPath'
+  | 'pythonRefreshHint'
+  | 'pythonRemembered'
+  | 'pythonSource'
+  | 'pythonVerify'
+  | 'pythonVersion'
+  | 'statusPollFailed'
+  | 'reparseDocument' | 'rechunkDocument' | 'evidence' | 'evidenceEmpty' | 'evidenceNext'
+  | 'evidenceBack' | 'evidenceRetry'
+  | 'sourcePage' | 'sourceBlock' | 'sourceRegion' | 'sourceAsset' | 'sourceUnavailable'
+  | 'stageQueued' | 'stageChecking' | 'stageUploading' | 'stageParsing' | 'stageDownloading'
+  | 'stageNormalizing' | 'stageIndexing' | 'stageCompleted' | 'stageFailed' | 'stageCanceled'
+  | 'nav'
+  | 'newBase'
+  | 'baseName'
+  | 'baseDescription'
+  | 'create'
+  | 'cancel'
+  | 'save'
+  | 'delete'
+  | 'rename'
+  | 'confirmDeleteBase'
+  | 'documents'
+  | 'addText'
+  | 'textTitlePlaceholder'
+  | 'textContentPlaceholder'
+  | 'textContentLabel'
+  | 'addTextButton'
+  | 'addDocument'
+  | 'tabText'
+  | 'tabFile'
+  | 'tabUrl'
+  | 'uploadAll'
+  | 'queuedFiles'
+  | 'processing'
+  | 'searchBases'
+  | 'noDocsHint'
+  | 'baseSettings'
+  | 'editBase'
+  | 'confirmDeleteDoc'
+  | 'uploaded'
+  | 'importFailed'
+  | 'tooManyFiles'
+  | 'listEndReached'
+  | 'unsupportedFilesSkipped'
+  | 'resolvingConflict'
+  | 'statusPending'
+  | 'errorInterrupted'
+  | 'errorDimensionMismatch'
+  | 'errorParseFailed'
+  | 'errorEmbeddingProvider'
+  | 'fileTooLarge'
+  | 'noSupportedFiles'
+  | 'skippedFiles'
+  | 'bulkReindexSkipped'
+  | 'bulkReindexNone'
+  | 'dragToUpload'
+  | 'pdfTooLarge'
+  | 'pdfPreviewFailed'
+  | 'processorBuiltinDesc'
+  | 'processorMineruDesc'
+  | 'perBaseHint'
+  | 'uploadFile'
+  | 'uploadButton'
+  | 'dragHint'
+  | 'importUrl'
+  | 'urlPlaceholder'
+  | 'urlDesc'
+  | 'urlHelp'
+  | 'importUrlButton'
+  | 'reindex'
+  | 'reindexButton'
+  | 'reindexDone'
+  | 'refreshUrl'
+  | 'urlRefreshed'
+  | 'urlUnchanged'
+  | 'chunks'
+  | 'chunkExpand'
+  | 'chunkCollapse'
+  | 'chunksExpandAll'
+  | 'chunksCollapseAll'
+  | 'preview'
+  | 'rawText'
+  | 'close'
+  | 'search'
+  | 'searchPlaceholder'
+  | 'searchButton'
+  | 'searchMode'
+  | 'modeAuto'
+  | 'modeHybrid'
+  | 'modeVector'
+  | 'modeLexical'
+  | 'threshold'
+  | 'settings'
+  | 'advancedSettings'
+  | 'belongsToProject'
+  | 'knowledgeSettings'
+  | 'ollamaTitle'
+  | 'ollamaHint'
+  | 'ollamaRefresh'
+  | 'ollamaRefreshing'
+  | 'ollamaNoneInstalled'
+  | 'ollamaSuggested'
+  | 'ollamaPull'
+  | 'ollamaPullPlaceholder'
+  | 'ollamaPullFailed'
+  | 'globalConfigHint'
+  | 'globalEmbeddingHint'
+  | 'perBaseRetrievalHint'
+  | 'saving'
+  | 'saved'
+  | 'embeddingProvider'
+  | 'providerOpenAI'
+  | 'providerOllama'
+  | 'providerNone'
+  | 'embeddingBaseUrl'
+  | 'embeddingModel'
+  | 'embeddingApiKey'
+  | 'chunkSize'
+  | 'chunkOverlap'
+  | 'topK'
+  | 'mmrDiversity'
+  | 'rrfVectorWeight'
+  | 'rrfVectorWeightHint'
+  | 'siblingChunks'
+  | 'siblingChunksHint'
+  | 'documentTools'
+  | 'stats'
+  | 'statsDocs'
+  | 'statsSourceDocs'
+  | 'statsStoredDocs'
+  | 'statsSourceDocsTitle'
+  | 'statsStoredDocsTitle'
+  | 'statsChunks'
+  | 'statsChars'
+  | 'statsTokens'
+  | 'statsDims'
+  | 'dimensionProbeFailed'
+  | 'dimensionProbing'
+  | 'embedded'
+  | 'notEmbedded'
+  | 'noBases'
+  | 'selectBase'
+  | 'noDocuments'
+  | 'docCount'
+  | 'chunkCount'
+  | 'tabDir'
+  | 'tabPath'
+  | 'pathDesc'
+  | 'sourcePathEdit'
+  | 'sourcePathPrompt'
+  | 'pathImportPartial'
+  | 'dirPlaceholder'
+  | 'importDirButton'
+  | 'conflictTitle'
+  | 'conflictMessage'
+  | 'keepAll'
+  | 'replace'
+  | 'rerankModel'
+  | 'rerankBaseUrl'
+  | 'rerankApiKey'
+  | 'rerankHint'
+  | 'modelLabel'
+  | 'elapsed'
+  | 'reranked'
+  | 'recallTest'
+  | 'addSource'
+  | 'docProcessing'
+  | 'docProcessingHint'
+  | 'processorBuiltin'
+  | 'smartChunk'
+  | 'smartChunkHint'
+  | 'semanticChunk'
+  | 'semanticChunkHint'
+  | 'semanticChunkThreshold'
+  | 'semanticChunkThresholdHint'
+  | 'chunkTokenLimit'
+  | 'chunkTokenLimitHint'
+  | 'conflictStrategy'
+  | 'conflictStrategyHint'
+  | 'conflictRename'
+  | 'conflictReplace'
+  | 'conflictKeep'
+  | 'urlRefreshHours'
+  | 'urlRefreshHoursHint'
+  | 'resumeInterrupted'
+  | 'autoRetrieve'
+  | 'autoRetrieveHint'
+  | 'autoRetrieveWeight'
+  | 'autoRetrieveWeightHint'
+  | 'resumeInterruptedHint'
+  | 'imageCaptionHint'
+  | 'imageCaptionOff'
+  | 'imageCaptionOpenAI'
+  | 'imageCaptionOllama'
+  | 'ollamaTitle'
+  | 'ollamaDesc'
+  | 'ollamaInstalledTitle'
+  | 'ollamaNeedInstall'
+  | 'ollamaRefresh'
+  | 'ollamaPull'
+  | 'ollamaRecommended'
+  | 'ollamaEmbeddingHint'
+  | 'ollamaVisionHint'
+  | 'ollamaDelete'
+  | 'ollamaConfirmDelete'
+  | 'chunkSeparator'
+  | 'chunkSeparatorHint'
+  | 'retrievalTuning'
+  | 'reset'
+  | 'viewSource'
+  | 'viewChunks'
+  | 'more'
+  | 'chunkChangeWarning'
+  | 'topKHint'
+  | 'thresholdHint'
+  | 'noOllamaModels'
+  | 'selectModelPlaceholder'
+  | 'ollamaUnreachable'
+  | 'embeddingSwitchWarning'
+  | 'staleModelSuffix'
+  | 'openFolder'
+  | 'conflictDialogTitle'
+  | 'conflictDialogMessage'
+  | 'conflictKeepAll'
+  | 'conflictReplaceAll'
+  | 'conflictSkipped'
+  | 'localModelDownloading'
+  | 'localModelError'
+  | 'localModelsTitle'
+  | 'localModelDownload' | 'localModelRemove' | 'rerankLastValidated' | 'rerankRevalidate'
+  | 'localModelsDesc'
+  | 'localModelCancel'
+  | 'localRerankTimeoutMs'
+  | 'localRerankTimeoutHint'
+  | 'recallHistory'
+  | 'recallEmptyTitle'
+  | 'recallEmptyDesc'
+  | 'recallSearching'
+  | 'recallResultsSuffix'
+  | 'recallTopScore'
+  | 'recallRelevance'
+  | 'recallCopy'
+  | 'recallExpand'
+  | 'recallCollapse'
+  | 'recallHistoryClear'
+  | 'recallHistoryRemove'
+  | 'backToParent'
+  | 'back'
+  | 'ready'
+  | 'updatedAtText'
+  | 'updatedAtColumn'
+  | 'selected'
+  | 'bulkReindex'
+  | 'bulkDelete'
+  | 'type'
+  | 'status'
+  | 'selectAll'
+  | 'noResults'
+  | 'embeddingFailed'
+  | 'confirmBulkDelete'
+  | 'lexicalOnly'
+  | 'lexicalOnlyHint'
+  | 'embeddingNotConfigured'
+  | 'rebuildBase'
+  | 'rebuildHint'
+  | 'previewTruncated'
+  | 'chunksTruncated'
+  | 'firstUploadTitle'
+  | 'emptyFolder'
+  | 'statusProcessing'
+  | 'statusParsing'
+  | 'statusImporting'
+  | 'restoreHint'
+  | 'restoreKeepModel'
+  | 'modelId'
+  | 'baseUrlLabel'
+  | 'apiKeyLabel'
+  | 'loadMore'
+  | 'kbInvocation'
+  | 'kbOn'
+  | 'kbOff'
+  | 'kbAll'
+  | 'kbScopeHint'
+  | 'kbWorkspace'
+  | 'kbWorkspaceAll'
+  | 'kbWorkspaceNone'
+  | 'kbWorkspaceHint'
+  | 'kbWorkspaceCurrent'
+  | 'kbWorkspaceOff'
+  | 'dragResize'
+  | 'loadMoreChunks'
+  | 'timeJustNow'
+  | 'timeMinutes'
+  | 'timeHours'
+  | 'timeDays'
+  | 'mineruOption'
+  | 'mineruHostPlaceholder'
+  | 'visionModelPlaceholder'
+  | 'captionBaseUrlOllamaPlaceholder'
+  | 'captionBaseUrlPlaceholder'
+  | 'citationSource'
+  | 'confirmCascadeDeleteTitle'
+  | 'confirmCascadeDelete'
+  | 'confirmCascadeBulkDeleteTitle'
+  | 'confirmCascadeBulkDelete'
+  | 'cascadeImpactDirectories'
+  | 'cascadeImpactFiles'
+  | 'cascadeImpactChunks'
+  | 'cascadeImpactSnapshots'
+  | 'cascadeDeleteConfirm'
+  | 'syncCreated'
+  | 'syncUpdated'
+  | 'syncDeleted'
+  | 'syncUnchanged'
+  | 'syncFailed'
+  | 'syncNoChanges'
+  | 'error'
+  | 'modelIdleEconomy'
+  | 'modelIdleWarm'
+  | 'modelIdleResident'
+  | 'modelFilesReady'
+  | 'modelFilesValidating'
+  | 'officialSupport'
+  | 'experimentalSupport'
+  | 'rerankValidating'
+  | 'mineruPhaseAbsent'
+  | 'mineruPhaseEnvironment'
+  | 'mineruPhaseProbe'
+  | 'mineruPhaseReady'
+  | 'mineruPhaseInterrupted'
+  | 'pythonReasonProbe'
+  | 'pythonReasonVersion'
+  | 'pythonReasonImplementation'
+  | 'pythonReasonArchitecture'
+  | 'pythonReasonPrerelease'
+  | 'pythonReasonThreaded'
+  | 'pythonReasonVenv'
+  | 'pythonReasonPip'
+  | 'pythonStepInterpreter'
+  | 'pythonStepEnvironment'
+  | 'pythonStepDependencies'
+  | 'pythonStepInference'
+  | 'mineruServiceRunning'
+  | 'mineruServiceStarting'
+  | 'mineruServiceStopping'
+  | 'mineruServiceError'
+  | 'mineruServiceStopped'
+  | 'mineruDeployTotal'
+  | 'mineruDeployReuse'
+  | 'mineruDeployRemaining'
+  | 'recallRetrievalFailed'
+  | 'recallRetrievalPartial'
+  | 'recallLexical'
+  | 'recallVector'
+  | 'modelRuntimeUnloaded'
+  | 'modelRuntimeLoading'
+  | 'modelRuntimeLoaded'
+  | 'modelRuntimeError'
+
+/** Bound translate over the knowledge dictionary. */
+export type Translate = (key: KnowledgeKey) => string
+
+export const zh: Record<KnowledgeKey, string> = {
+  mineruLocalOption: 'MinerU（本地 / 自部署 V1）',
+  mineruLocalDesc: '文件只发送到此自部署地址。服务需独立安装；此插件不下载模型，也不会自动转到云端。由 MinerU 提供解析。',
+  mineruLocalUrl: '服务地址', mineruLocalKey: '服务密钥（可选）', mineruTier: '解析档位',
+  mineruFlash: '极速 flash · 原生文档 / 预览', mineruBasic: '基础 basic · CPU OCR、表格、公式',
+  mineruStandard: '标准 standard · 小模型 + VLM', mineruAdvanced: '高级 advanced · 更多推理计算',
+  processingTimeout: '文档处理总超时（毫秒）',
+  structuredChunking: '按文档结构切块', structuredChunkingHint: '仅对含结构信息的文档保留表格、公式和图注单元；普通文本沿用原切块方式。',
+  processingInfo: '解析来源', processingComplete: '完整', processingPartial: '部分解析', processingUnknown: '完整性未知',
+  processorCheck: '测试已保存配置', processorChecking: '正在连接…', processorCheckSuccess: '连接成功',
+  processorCheckSaved: '先保存处理器配置，再测试连接。测试只检查服务能力，不上传文件。',
+  loading: '加载中…',
+  cacheDirBrowse: '选择文件夹',
+  cacheDirHint: '嵌入 / 重排 / OCR 模型文件下载到这里（支持 ~ 与 DSH_HOME 变量）。注意：「保存」只切换配置指向、不移动文件；要搬动已有模型请点「迁移模型到此处」。',
+  cacheDirMigrate: '迁移模型到此处',
+  cacheDirMigrated: '模型缓存已迁移到 {to}（移动条目：{count}）',
+  cacheDirMigrateNone: '没有可迁移的模型目录（源与目标相同，或目标目录已存在同名条目）',
+  cacheDirOpen: '打开目录',
+  cacheDirOpenUnavailable: '当前环境不支持打开目录；可手动复制目录路径到文件管理器',
+  cacheDirPickUnavailable: '文件夹选择不可用（当前环境无目录选择能力）',
+  cacheDirSaved: '已保存缓存目录（仅切换配置，文件未移动；如需移动已有模型请点「迁移模型到此处」）',
+  cacheDirTitle: '本地模型缓存目录',
+  customRerankAccept: '我了解自定义模型属于实验性支持，并同意下载后执行本地兼容性自检',
+  customRerankAdd: '添加并验证',
+  customRerankHint: '实验性功能：仅支持无需远程自定义代码、并能返回单 logit 的 Hugging Face ONNX sequence-classification 模型。',
+  customRerankTitle: '高级：添加自定义本地 reranker',
+  hfMirror: 'Hugging Face 镜像站',
+  hfMirrorHint: '无法直连 huggingface.co 时填镜像地址（如 https://hf-mirror.com），立即生效；留空使用官方源或 HF_ENDPOINT 环境变量。',
+  hfMirrorSave: '保存',
+  localModelRetry: '重试',
+  localWorkerIdleTimeoutMs: '本地模型 worker 空闲超时（毫秒，0 = 模型常驻）',
+  localWorkerIdleTimeoutMsHint: '本地嵌入模型空闲该时长后会被卸载以释放内存（约 600MB），但 worker 进程保留——onnxruntime 绑定只在进程内加载一次，不会出现 Linux 上的重载失败（Module did not self-register）；下次请求从磁盘重载模型（约 1 秒）。0 = 模型常驻（最快，占用内存）',
+  mineruApplied: '已设为全局默认；知识库已有的单独配置仍优先生效。',
+  mineruCancelTask: '取消当前任务',
+  mineruConfirm: '确认安装与下载',
+  mineruConfirmPreparation: '将在所选目录创建独立 Python 环境，从 PyPI 安装 MinerU 4.0.6 及依赖，从 Hugging Face 下载固定版本模型，并用公开测试 PDF 自检。运行环境总占用尚不确定，请预留额外空间。请确认接受上游软件与模型各自的许可证；不会自动切换现有解析配置。',
+  mineruCurrentInstall: '当前已验证安装目录',
+  mineruDeployBrowse: '选择目录',
+  mineruDeployCheck: '检查路径与容量',
+  mineruDeployChecking: '正在核验文件，请稍候…',
+  mineruDeployDescription: '可选独立部署，不复用向量或重排模型，也不改变现有云 API 配置。Basic 使用 ONNX 解析模型。',
+  mineruDeployExisting: '已有 MinerU 模型目录（可选，只读核验）',
+  mineruDeployIncomplete: '已有模型缺失或摘要不匹配。不会修改该目录，请选择完整模型目录或清空此选项。',
+  mineruDeployRoot: '独立安装目录',
+  mineruDeploySpace: '可用空间不足以完成模型下载与暂存。',
+  mineruDeployTitle: 'MinerU 本地解析 · 部署预检',
+  mineruDeployUnknownRuntime: '以上仅为模型容量。Python、运行环境与依赖占用尚未确定，不包含在此数值中。',
+  mineruDownloadSource: '模型下载源',
+  mineruExternalCopy: '外部模型将复制到独立安装目录，原目录保持只读；免下载不代表免磁盘占用。',
+  mineruManagedPreview: '实验性托管部署：目前仅 Basic / ONNX，使用选定 Python 创建独立环境，不修改原有环境。尚未通过真实模型和跨平台实机验收。Standard/Advanced 暂请使用外部服务。',
+  mineruNotNow: '暂不安装',
+  mineruPrepare: '准备本地 MinerU',
+  mineruPythonSource: 'Python 包下载源',
+  mineruPythonSourceHint: '用于独立 MinerU 环境，默认使用官方 PyPI。只接受 HTTPS 地址；修改后请保存并重新预检。',
+  mineruSaveSource: '保存下载源',
+  mineruStart: '启动服务',
+  mineruStop: '停止服务',
+  mineruUse: '设为全局默认解析器',
+  localModelDownload: '下载', localModelRemove: '删除', rerankLastValidated: '最近验证：', rerankRevalidate: '重新验证',
+  noLocalModels: '暂无本地模型',
+  ocrDesc: '下载 PaddleOCR 模型（约 25MB，完整中文识别）后，扫描版 PDF（无文本层）自动识别出文字并进索引',
+  ocrDownload: '下载 OCR 模型',
+  ocrRemove: '删除 OCR 模型',
+  ocrTitle: '本地 OCR（扫描件识别）',
+  pythonArchitecture: '架构',
+  pythonChoose: '选择已检测到的解释器',
+  pythonDetect: '重新检测环境',
+  pythonDetectedDetails: '已检测到的 Python 详情',
+  pythonEligible: '可用于尝试部署',
+  pythonLimited: '检测到的环境较多；未显示的环境可手动指定。',
+  pythonManualHint: '例如 Windows：C:\\Python313\\python.exe；macOS/Linux：/usr/bin/python3。',
+  pythonMissing: '没有发现可用环境。可填写 Python 可执行文件路径后验证。',
+  pythonOtherDetected: '其他检测到的环境',
+  pythonPath: 'Python 可执行文件路径',
+  pythonRefreshHint: '路径已从浏览器设置恢复。部署前请重新检测，确认解释器仍可用。',
+  pythonRemembered: '已记住的路径',
+  pythonSource: '发现来源',
+  pythonVerify: '验证并记住',
+  pythonVersion: '版本',
+  statusPollFailed: '状态刷新失败',
+  processingReused: '复用了已有证据', reparseDocument: '重新解析源文件', rechunkDocument: '复用解析结果重新切块',
+  evidence: '结构证据', evidenceEmpty: '此文档没有可用的结构证据。', evidenceNext: '继续读取',
+  evidenceBack: '上一段', evidenceRetry: '重新加载',
+  sourcePage: '原文第 {page} 页', sourceBlock: '块', sourceRegion: '块区域（归一化坐标）', sourceAsset: '查看附件', sourceUnavailable: '原文位置未知',
+  stageQueued: '排队中', stageChecking: '检查服务', stageUploading: '上传至配置服务', stageParsing: '解析中',
+  stageDownloading: '下载解析结果', stageNormalizing: '整理结构证据', stageIndexing: '建立索引', stageCompleted: '处理完成', stageFailed: '处理失败', stageCanceled: '已取消',
+  nav: '知识库',
+  newBase: '新建知识库',
+  baseName: '名称',
+  baseDescription: '描述',
+  create: '创建',
+  cancel: '取消',
+  save: '保存',
+  delete: '删除',
+  rename: '重命名',
+  confirmDeleteBase: '删除后将无法恢复该知识库。',
+  documents: '文档',
+  addText: '添加文本',
+  textTitlePlaceholder: '为这篇笔记取个名字',
+  textContentPlaceholder: '在此输入笔记内容…',
+  textContentLabel: '内容',
+  addTextButton: '添加',
+  addDocument: '添加数据源',
+  tabText: '笔记',
+  tabFile: '文件',
+  tabUrl: '链接',
+  uploadAll: '上传全部',
+  queuedFiles: '个文件待上传',
+  processing: '处理中…',
+  searchBases: '搜索知识库…',
+  noDocsHint: '粘贴文本、上传文件或导入网页，开始积累知识',
+  baseSettings: '知识库设置',
+  editBase: '编辑知识库',
+  confirmDeleteDoc: '删除该文档及其全部分块？',
+  uploaded: '已导入',
+  importFailed: '导入失败',
+  tooManyFiles: '单次最多选择 {count} 个文件，请分批导入',
+  listEndReached: '已到底',
+  unsupportedFilesSkipped: '已跳过 {count} 个不支持的文件',
+  resolvingConflict: '处理中…',
+  fileTooLarge: '「{name}」超过 22MB，无法上传（上传接口上限约 24MB），已跳过',
+  noSupportedFiles: '所选内容中没有支持的文件（隐藏文件与不支持的格式已跳过）',
+  skippedFiles: '已跳过 {count} 个不支持的文件',
+  bulkReindexSkipped: '跳过处理中 {count}',
+  bulkReindexNone: '所选文档都还在处理中，稍后再试',
+  dragToUpload: '松开上传文件',
+  pdfTooLarge: '文件超过 100MB，无法内嵌预览，请右键下载查看',
+  pdfPreviewFailed: 'PDF 预览加载失败',
+  processorBuiltinDesc: '内置处理器：本地解析全部支持格式；扫描件 PDF 在下载 OCR 模型后自动识别（设置 → 本地模型）',
+  processorMineruDesc: 'PDF 会上传到配置的 MinerU 云服务，失败可回退本地解析并记录警告。在 mineru.net 获取 API Key。',
+  perBaseHint: '留空则使用全局设置',
+  uploadFile: '上传文件',
+  uploadButton: '点击选择文件或拖拽到此处',
+  dragHint: '支持 PDF, DOCX, MD, XLSX, TXT, CSV',
+  importUrl: '导入单个网页',
+  urlPlaceholder: 'https://example.com',
+  urlDesc: '输入网页链接：',
+  urlHelp: '将自动抓取页面文本并分块索引',
+  importUrlButton: '导入',
+  reindex: '重建索引',
+  reindexButton: '重新索引',
+  reindexDone: '已重建',
+  refreshUrl: '刷新快照',
+  urlRefreshed: '已刷新',
+  urlUnchanged: '页面无变化',
+  chunks: '分块',
+  preview: '预览',
+  rawText: '原文',
+  close: '关闭',
+  search: '检索测试',
+  searchPlaceholder: '输入测试 Query...',
+  searchButton: '检索',
+  searchMode: '检索方式',
+  modeAuto: '自动',
+  modeHybrid: '混合（BM25 + 向量）',
+  modeVector: '向量',
+  modeLexical: '关键词',
+  threshold: '相似度阈值',
+  settings: '设置',
+  advancedSettings: '高级设置',
+  belongsToProject: '归属：',
+  knowledgeSettings: '知识库设置',
+  ollamaTitle: 'Ollama 模型',
+  ollamaHint: '本地嵌入模型由 Ollama 提供。需先安装并启动 Ollama，默认地址 http://127.0.0.1:11434。',
+  ollamaRefresh: '刷新已装模型',
+  ollamaRefreshing: '刷新中…',
+  ollamaNoneInstalled: '未检测到已安装模型',
+  ollamaSuggested: '推荐模型（点击填入）',
+  ollamaPullFailed: '拉取失败',
+  ollamaPull: '下载模型',
+  ollamaPullPlaceholder: '例如 llama3 / qwen2.5vl / nomic-embed-text',
+  globalConfigHint: '这台机器如何处理与检索文档。所有知识库共用这一套配置；单个知识库只在自己的设置里微调检索条数。',
+  globalEmbeddingHint: '整个知识库共用一个嵌入模型：向量维度必须一致，否则跨库检索无法比较。',
+  perBaseRetrievalHint: '只影响这个知识库的检索行为。文档解析、嵌入模型等机器级配置在「插件 → 设置」里。',
+  saving: '保存中…',
+  saved: '已保存',
+  embeddingProvider: '嵌入模型',
+  providerOpenAI: 'OpenAI 兼容接口',
+  providerOllama: 'Ollama（本地）',
+  providerNone: '不使用',
+  embeddingBaseUrl: '接口地址',
+  embeddingModel: '模型',
+  embeddingApiKey: 'API Key（可选）',
+  chunkSize: '分段大小',
+  chunkOverlap: '重叠大小',
+  topK: 'Top K',
+  retrievalTuning: '召回与上下文',
+  mmrDiversity: '结果多样性（MMR，0=关）',
+  rrfVectorWeight: '向量融合权重',
+  rrfVectorWeightHint: '混合检索中向量 lane 的相对权重（0.1–5，1=均衡；语义问题可调大）',
+  siblingChunks: '上下文拼接',
+  siblingChunksHint: '每个命中结果附带相邻分块的数量（0–3，0=关；让回答获得完整段落上下文）',
+  documentTools: '高级 · 文档处理',
+  stats: '统计',
+  statsDocs: '文档',
+  statsSourceDocs: '来源项',
+  statsStoredDocs: '已解析文档',
+  statsSourceDocsTitle: '来源中跟踪的项目（文件夹 + 文件）',
+  statsStoredDocsTitle: '实际解析并作为原始副本存储在缓存中的文档',
+  statsChunks: '分块',
+  statsChars: '字符',
+  statsTokens: '≈ Token',
+  statsDims: '向量维度',
+  dimensionProbeFailed: '嵌入模型探测失败',
+  dimensionProbing: '探测中…',
+  embedded: '已向量化',
+  notEmbedded: '未向量化',
+  noBases: '暂无知识库',
+  selectBase: '选择一个知识库',
+  noDocuments: '暂无数据源',
+  docCount: '个文档',
+  chunkCount: '个分块',
+  tabDir: '目录',
+  tabPath: '路径',
+  pathDesc: '输入目录或文件的绝对路径',
+  sourcePathEdit: '修改来源路径',
+  sourcePathPrompt: '来源路径',
+  pathImportPartial: '导入完成：成功 {count}，失败 {errors}',
+  dirPlaceholder: '输入本机目录路径，如 D:\\docs\\policy',
+  importDirButton: '导入',
+  conflictTitle: '存在同名数据源',
+  conflictMessage: '有同名数据源与知识库中已存在的项目同名，请选择处理方式。',
+  keepAll: '全部保留',
+  replace: '替换',
+  rerankModel: '重排模型',
+  rerankBaseUrl: '重排接口地址',
+  rerankApiKey: '重排 API Key（可选）',
+  rerankHint: '对初步召回结果重新排序的模型，可提升最终片段相关性。',
+  modelLabel: '模型',
+  elapsed: '耗时',
+  reranked: '已重排',
+  recallTest: '召回测试',
+  addSource: '添加数据源',
+  docProcessing: '文档处理',
+  docProcessingHint: '文档预处理将在文档导入时自动执行，选择合适的处理服务商可提升文档解析质量',
+  processorBuiltin: '内置解析器（PDF / DOCX / PPTX / XLSX / EPUB / HTML / 文本）',
+  smartChunk: '智能分段',
+  smartChunkHint: '自动沿 Markdown 结构（标题、代码块、段落）分段，且不从代码块内部切开。关闭后仅按分隔符切分。',
+  semanticChunk: '语义分块',
+  semanticChunkHint: '对段落做嵌入并合并语义相近的相邻段（需要已配置嵌入模型；关闭则按标题/段落分块）',
+  semanticChunkThreshold: '合并阈值',
+  semanticChunkThresholdHint: '相邻段落余弦相似度低于该值（默认 0.75）时另起一块；调高 → 块更碎、更聚焦',
+  chunkTokenLimit: '分块 Token 上限',
+  chunkTokenLimitHint: '超过该 token 数的块会在句号/逗号/空格等边界处继续切分（0 = 不限制）；本地模型建议设为模型上下文窗口以内',
+  conflictStrategy: '同名文件策略',
+  conflictStrategyHint: '导入文件与库内同名时：重命名（自动加 _1 后缀）/ 替换 / 保留已有文件',
+  conflictRename: '重命名（自动 _1 后缀）',
+  conflictReplace: '替换旧文件',
+  conflictKeep: '保留已有文件',
+  urlRefreshHours: 'URL 自动刷新（小时）',
+  urlRefreshHoursHint: '超过该时长的 URL 文档每小时自动重新抓取并更新索引（0 = 关闭）',
+  resumeInterrupted: '重启后自动恢复中断的导入',
+  resumeInterruptedHint: '关闭后，重启时中断的导入标记为失败（需手动重建），不再自动重跑嵌入（Cherry Studio 行为）',
+  autoRetrieve: '自动检索（用户消息进来时预检索并注入相关背景）',
+  autoRetrieveHint: '开启后，模型回答事实性问题时自动使用知识库内容，无需显式提到“知识库”；关闭后仅按需调用（projectKnowledge_search 工具 + 显式请求）',
+  autoRetrieveWeight: '自动检索权重（每库可注入的分块数，0 = 不参与）',
+  autoRetrieveWeightHint: '每个库在一次自动检索注入中最多贡献该数量的分块（0–5，默认 3）；权重高可让该库内容占更多上下文，0 则完全排除该库',
+  imageCaptionHint: '图表描述（可选）：用视觉模型描述 PDF 中的图片/图表，描述文本可被检索',
+  imageCaptionOff: '关闭',
+  imageCaptionOpenAI: 'OpenAI 兼容视觉模型',
+  imageCaptionOllama: 'Ollama 本地视觉模型',
+  ollamaDesc: '通过 Ollama API 下载模型（嵌入、视觉等），下载后可在知识库设置中选用（嵌入提供方选 Ollama）。需先安装并启动 Ollama：https://ollama.com/download',
+  ollamaInstalledTitle: '已安装模型（点击名称填入输入框）',
+  ollamaNeedInstall: '（提示：若持续连接失败，请确认已安装并启动 Ollama，或检查上方地址）',
+  ollamaRecommended: '推荐模型（点击填入，再点下载）',
+  ollamaEmbeddingHint: '嵌入模型 — 知识库设置「嵌入提供方」选 Ollama 后填入',
+  ollamaVisionHint: '视觉模型 — 知识库设置「图表描述」选 Ollama 后填入',
+  ollamaDelete: '移除该模型（Ollama 正在运行该模型时会失败）',
+  ollamaConfirmDelete: '确认移除？',
+  chunkSeparator: '分隔符',
+  chunkSeparatorHint: '切分文本所用的分隔符（转义形式）。开启智能分段时作为额外切分点；关闭后仅按此分隔符切分。',
+  reset: '恢复默认',
+  viewSource: '预览原文',
+  viewChunks: '查看 Chunks',
+  more: '更多',
+  chunkChangeWarning: '分块设置的修改只针对新添加的内容有效',
+  topKHint: '每次召回返回的最大文档片段数，越大覆盖越多但消耗更多上下文。',
+  thresholdHint: '用于过滤低相关性重排片段的相似度阈值，数值越高召回越严格。',
+  noOllamaModels: '暂无已安装的 Ollama 模型，请在「设置 → Ollama 模型」拉取',
+  selectModelPlaceholder: '请选择模型',
+  ollamaUnreachable: '无法连接 Ollama（检查地址或是否已启动）',
+  embeddingSwitchWarning: '⚠ 切换嵌入模型会使本库已有向量全部失效，保存会被拒绝——请改用「重建知识库」以新模型重建（或先清空本库文档）',
+  staleModelSuffix: '（未安装）',
+  openFolder: '打开',
+  conflictDialogTitle: '同名文件',
+  conflictDialogMessage: '有 {count} 个文件与知识库中已有文件同名，如何处理？',
+  conflictKeepAll: '全部重命名（保留两者）',
+  conflictReplaceAll: '替换现有',
+  conflictSkipped: '个同名文件已跳过（保留现有）',
+  localModelDownloading: '模型下载中',
+  localModelError: '模型加载失败',
+  localModelsTitle: '本地模型与文档处理',
+  localModelsDesc: '管理本地模型缓存，安装 OCR 模型或配置 MinerU 文档解析。',
+  localModelCancel: '取消',
+  localRerankTimeoutMs: '本地重排超时（毫秒）',
+  localRerankTimeoutHint: '包含排队等待；超时后保留原始检索顺序，并自动隔离卡住的重排进程。',
+  recallHistory: '搜索历史',
+  recallEmptyTitle: '输入查询语句开始检索测试',
+  recallEmptyDesc: '结果将展示匹配的文档片段和分数',
+  recallSearching: '正在检索...',
+  recallResultsSuffix: '个结果',
+  recallTopScore: '最高',
+  recallRelevance: '相关度',
+  recallCopy: '复制引用',
+  recallExpand: '展开片段',
+  recallCollapse: '收起片段',
+  recallHistoryClear: '清空',
+  recallHistoryRemove: '删除历史',
+  backToParent: '返回上级',
+  back: '返回',
+  ready: '就绪',
+  updatedAtText: '更新于',
+  updatedAtColumn: '更新时间',
+  selected: '已选',
+  bulkReindex: '重新索引',
+  bulkDelete: '删除',
+  type: '类型',
+  status: '状态',
+  selectAll: '全选',
+  noResults: '无结果',
+  embeddingFailed: '嵌入失败',
+  confirmBulkDelete: '删除选中的 {count} 份文档及其全部分块？此操作不可撤销。',
+  confirmCascadeDeleteTitle: '确认级联删除',
+  confirmCascadeDelete: '该目录包含子项，删除会连同整棵子树一并移除。以下内容将被永久删除：',
+  confirmCascadeBulkDeleteTitle: '确认级联删除',
+  confirmCascadeBulkDelete: '选中项中包含非空目录，删除会连同它们的整棵子树一并移除。以下内容将被永久删除：',
+  cascadeImpactDirectories: '目录',
+  cascadeImpactFiles: '文件',
+  cascadeImpactChunks: '分块',
+  cascadeImpactSnapshots: '原始快照',
+  cascadeDeleteConfirm: '级联删除',
+  syncCreated: '新建',
+  syncUpdated: '更新',
+  syncDeleted: '删除',
+  syncUnchanged: '未变化',
+  syncFailed: '失败',
+  syncNoChanges: '未检测到变化',
+  lexicalOnly: '仅关键词',
+  lexicalOnlyHint: '未配置嵌入模型，当前仅使用关键词检索。',
+  embeddingNotConfigured: '本知识库目前使用关键词检索。要启用语义检索，请在「插件 → 项目 → 知识库设置」配置嵌入模型，再重新索引。',
+  rebuildBase: '重建知识库',
+  rebuildHint: '嵌入模型已更改，现有向量与新模型不匹配，请重建知识库以重新生成向量。',
+  previewTruncated: '内容过大，仅显示前 {count} 字符。',
+  chunksTruncated: '仅加载前 {loaded} 个分块（共 {total} 个）。',
+  chunkExpand: '展开此分块',
+  chunkCollapse: '收起此分块',
+  chunksExpandAll: '全部展开',
+  chunksCollapseAll: '全部收起',
+  firstUploadTitle: '上传第一个数据源',
+  emptyFolder: '该文件夹为空',
+  statusProcessing: '嵌入中',
+  statusParsing: '解析中',
+  statusPending: '等待中',
+  errorInterrupted: '导入因程序关闭而中断——请重建以继续',
+  errorDimensionMismatch: '嵌入向量维度不匹配（已切换模型？）——请使用「重建知识库」以新模型重建',
+  errorParseFailed: '文档解析失败',
+  errorEmbeddingProvider: '嵌入服务/模型调用失败',
+  statusImporting: '导入中',
+  restoreHint: '将使用当前嵌入模型新建一个知识库，并重新索引所有文档。可选更换嵌入模型（换模型重建）。',
+  restoreKeepModel: '沿用原库配置',
+  modelId: '模型 ID',
+  baseUrlLabel: 'API 地址',
+  apiKeyLabel: 'API Key',
+  loadMore: '加载更多',
+  kbInvocation: '知识库调用',
+  kbOn: '开',
+  kbOff: '关',
+  kbAll: '全部',
+  kbScopeHint: '留空 = 全部库可用',
+  kbWorkspace: '开放工作区',
+  kbWorkspaceAll: '所有工作区',
+  kbWorkspaceNone: '未开放任何工作区',
+  kbWorkspaceHint: "只有在此列表中的工作区可以调用知识库；留空 = 全部关闭。当前工作区不在列表中时不注入、也不允许调用工具。",
+  kbWorkspaceCurrent: '当前工作区',
+  kbWorkspaceOff: '未开放',
+  dragResize: '拖动调整宽度',
+  loadMoreChunks: '加载更多分块',
+  timeJustNow: '刚刚',
+  timeMinutes: '{n} 分钟前',
+  timeHours: '{n} 小时前',
+  timeDays: '{n} 天前',
+  mineruOption: 'MinerU（云 API，文件将上传）',
+  mineruHostPlaceholder: 'API Host（默认 https://mineru.net）',
+  visionModelPlaceholder: '视觉模型（如 qwen-vl-plus、gpt-4o-mini）',
+  captionBaseUrlOllamaPlaceholder: 'Ollama 地址（默认 http://127.0.0.1:11434）',
+  captionBaseUrlPlaceholder: 'API 地址（留空用嵌入模型地址）',
+  citationSource: '（知识库 {id}）',
+  error: '出错了',
+  modelIdleEconomy: "节省资源",
+  modelIdleWarm: "保持预热",
+  modelIdleResident: "常驻内存",
+  modelFilesReady: "模型文件已就绪",
+  modelFilesValidating: "正在验证模型文件",
+  officialSupport: "官方支持",
+  experimentalSupport: "实验支持",
+  rerankValidating: "正在验证重排模型",
+  mineruPhaseAbsent: "尚未部署",
+  mineruPhaseEnvironment: "正在准备运行环境",
+  mineruPhaseProbe: "正在探测部署",
+  mineruPhaseReady: "部署就绪",
+  mineruPhaseInterrupted: "部署已中断",
+  pythonReasonProbe: "无法探测解释器",
+  pythonReasonVersion: "不支持该 Python 版本",
+  pythonReasonImplementation: "不支持该 Python 实现",
+  pythonReasonArchitecture: "不支持该 CPU 架构",
+  pythonReasonPrerelease: "不支持预发行版本",
+  pythonReasonThreaded: "不支持自由线程构建",
+  pythonReasonVenv: "缺少 venv 模块",
+  pythonReasonPip: "缺少 ensurepip 模块",
+  pythonStepInterpreter: "检查解释器",
+  pythonStepEnvironment: "准备运行环境",
+  pythonStepDependencies: "安装依赖",
+  pythonStepInference: "验证推理",
+  mineruServiceRunning: "服务运行中",
+  mineruServiceStarting: "正在启动服务",
+  mineruServiceStopping: "正在停止服务",
+  mineruServiceError: "服务出错",
+  mineruServiceStopped: "服务已停止",
+  mineruDeployTotal: "总大小",
+  mineruDeployReuse: "可复用",
+  mineruDeployRemaining: "剩余下载",
+  recallRetrievalFailed: "检索失败",
+  recallRetrievalPartial: "部分检索不可用",
+  recallLexical: "词汇检索",
+  recallVector: "向量检索",
+  modelRuntimeUnloaded: "未加载",
+  modelRuntimeLoading: "正在加载",
+  modelRuntimeLoaded: "已加载",
+  modelRuntimeError: "模型运行出错",
+}
+
+export const en: Record<KnowledgeKey, string> = {
+  mineruLocalOption: 'MinerU (local / self-hosted V1)',
+  mineruLocalDesc: 'Files are sent only to this self-hosted address. Install the service separately; this plugin does not download models or switch to cloud automatically. Parsing powered by MinerU.',
+  mineruLocalUrl: 'Service URL', mineruLocalKey: 'Service key (optional)', mineruTier: 'Parsing tier',
+  mineruFlash: 'Flash · native documents / preview', mineruBasic: 'Basic · CPU OCR, tables and formulas',
+  mineruStandard: 'Standard · small models + VLM', mineruAdvanced: 'Advanced · more inference compute',
+  processingTimeout: 'Document processing timeout (ms)',
+  structuredChunking: 'Structure-aware chunking', structuredChunkingHint: 'Preserve tables, formulas and captions in structured documents; ordinary text keeps its existing chunking behavior.',
+  processingInfo: 'Parsing provenance', processingComplete: 'Complete', processingPartial: 'Partially parsed', processingUnknown: 'Completeness unknown',
+  processorCheck: 'Test saved settings', processorChecking: 'Connecting…', processorCheckSuccess: 'Connected',
+  processorCheckSaved: 'Save the processor settings first, then test the connection. The test only checks service capability; it uploads no file.',
+  loading: 'Loading…',
+  cacheDirBrowse: 'Pick folder',
+  cacheDirHint: 'Embedding / rerank / OCR model files download here (supports ~ and DSH_HOME). Note: Save only repoints the setting, it moves no file; to move existing models use "Migrate models here".',
+  cacheDirMigrate: 'Migrate models here',
+  cacheDirMigrated: 'Model cache migrated to {to} ({count} entries moved)',
+  cacheDirMigrateNone: 'Nothing to migrate (source equals target, or the target already has the same entries)',
+  cacheDirOpen: 'Open folder',
+  cacheDirOpenUnavailable: 'Opening folders is unavailable in this environment; copy the path into your file manager',
+  cacheDirPickUnavailable: 'Folder picking is unavailable (this environment has no directory picker)',
+  cacheDirSaved: 'Cache directory saved (setting only; no file was moved — use "Migrate models here" to move existing models)',
+  cacheDirTitle: 'Local model cache directory',
+  customRerankAccept: 'I understand custom models are experimental and agree to run a local compatibility check after download',
+  customRerankAdd: 'Add and validate',
+  customRerankHint: 'Experimental: only Hugging Face ONNX sequence-classification models that need no remote custom code and return one logit are supported.',
+  customRerankTitle: 'Advanced: add a custom local reranker',
+  hfMirror: 'Hugging Face mirror',
+  hfMirrorHint: 'When huggingface.co is unreachable, set a mirror (e.g. https://hf-mirror.com); takes effect immediately. Empty = official hub or the HF_ENDPOINT env var.',
+  hfMirrorSave: 'Save',
+  localModelRetry: 'Retry',
+  localWorkerIdleTimeoutMs: 'Local-model worker idle timeout (ms, 0 = keep models hot)',
+  localWorkerIdleTimeoutMsHint: 'The local embedding model is unloaded after this much idle time to free memory (~600 MB), but the worker process stays — the onnxruntime binding loads once per process, avoiding the Linux reload failure (Module did not self-register). The next request reloads the model from disk (~1 s). 0 = keep the model resident (fastest, holds memory).',
+  mineruApplied: 'Global default updated. Existing per-base overrides still take precedence.',
+  mineruCancelTask: 'Cancel task',
+  mineruConfirm: 'Confirm installation and download',
+  mineruConfirmPreparation: 'Creates an isolated Python environment in the chosen directory, installs MinerU 4.0.6 and dependencies from PyPI, downloads pinned models from Hugging Face, and parses a public test PDF. Total runtime size is unknown; allow additional disk space. Confirm acceptance of upstream software and model licenses. Existing parser settings will not switch automatically.',
+  mineruCurrentInstall: 'Currently verified installation',
+  mineruDeployBrowse: 'Choose directory',
+  mineruDeployCheck: 'Check paths and capacity',
+  mineruDeployChecking: 'Verifying files…',
+  mineruDeployDescription: 'Optional isolated deployment. Embedding and reranking models are separate, and existing cloud API settings stay unchanged. Basic uses ONNX parsing models.',
+  mineruDeployExisting: 'Existing MinerU model directory (optional, read-only verification)',
+  mineruDeployIncomplete: 'Existing model files are missing or do not match their fingerprints. This directory will not be modified; choose a complete model directory or clear this option.',
+  mineruDeployRoot: 'Dedicated installation directory',
+  mineruDeploySpace: 'Insufficient space for model downloads and staging.',
+  mineruDeployTitle: 'MinerU local parsing · Deployment preflight',
+  mineruDeployUnknownRuntime: 'Model files only. Python, runtime and dependency sizes are not yet known and are not included above.',
+  mineruDownloadSource: 'Model download source',
+  mineruExternalCopy: 'External models are copied into managed storage; the source stays read-only. Reusing downloads still requires disk space for the copy.',
+  mineruManagedPreview: 'Experimental managed deployment: Basic / ONNX only. Creates an isolated environment from the selected Python without modifying existing environments. Real-model and cross-platform acceptance are pending. Use an external service for Standard/Advanced.',
+  mineruNotNow: 'Not now',
+  mineruPrepare: 'Prepare local MinerU',
+  mineruPythonSource: 'Python package index',
+  mineruPythonSourceHint: 'Used only by the isolated MinerU environment. Defaults to official PyPI. Save and rerun preflight after changing it.',
+  mineruSaveSource: 'Save package source',
+  mineruStart: 'Start service',
+  mineruStop: 'Stop service',
+  mineruUse: 'Use as global default parser',
+  localModelDownload: 'Download', localModelRemove: 'Remove', rerankLastValidated: 'Last validated: ', rerankRevalidate: 'Revalidate',
+  noLocalModels: 'No local models yet',
+  ocrDesc: 'Download the PaddleOCR models (~25MB, full Chinese recognition); scanned PDFs (no text layer) are then OCRed automatically and indexed',
+  ocrDownload: 'Download OCR models',
+  ocrRemove: 'Remove OCR models',
+  ocrTitle: 'Local OCR (scanned documents)',
+  pythonArchitecture: 'Architecture',
+  pythonChoose: 'Choose a detected interpreter',
+  pythonDetect: 'Rescan environments',
+  pythonDetectedDetails: 'Detected Python details',
+  pythonEligible: 'Eligible to attempt setup',
+  pythonLimited: 'Discovery reached its limit. Specify other environments manually.',
+  pythonManualHint: 'For example: C:\\Python313\\python.exe or /usr/bin/python3.',
+  pythonMissing: 'No eligible environment found. Enter a Python executable path and verify it.',
+  pythonOtherDetected: 'Other detected environments',
+  pythonPath: 'Python executable path',
+  pythonRefreshHint: 'Restored from browser settings. Rescan before deployment to confirm the interpreter is still available.',
+  pythonRemembered: 'Remembered path',
+  pythonSource: 'Source',
+  pythonVerify: 'Verify and remember',
+  pythonVersion: 'Version',
+  statusPollFailed: 'Status refresh failed',
+  processingReused: 'Existing evidence reused', reparseDocument: 'Reparse source', rechunkDocument: 'Rechunk saved parsing result',
+  evidence: 'Structured evidence', evidenceEmpty: 'No structured evidence is available for this document.', evidenceNext: 'Continue reading',
+  evidenceBack: 'Previous excerpt', evidenceRetry: 'Reload',
+  sourcePage: 'Source page {page}', sourceBlock: 'Block', sourceRegion: 'Block region (normalized coordinates)', sourceAsset: 'View asset', sourceUnavailable: 'Source location unknown',
+  stageQueued: 'Queued', stageChecking: 'Checking service', stageUploading: 'Uploading to configured service', stageParsing: 'Parsing',
+  stageDownloading: 'Downloading results', stageNormalizing: 'Normalizing evidence', stageIndexing: 'Indexing', stageCompleted: 'Completed', stageFailed: 'Failed', stageCanceled: 'Canceled',
+  nav: 'Knowledge',
+  newBase: 'New base',
+  baseName: 'Name',
+  baseDescription: 'Description',
+  create: 'Create',
+  cancel: 'Cancel',
+  save: 'Save',
+  delete: 'Delete',
+  rename: 'Rename',
+  confirmDeleteBase: 'After deletion the knowledge base cannot be restored.',
+  documents: 'Documents',
+  addText: 'Add text',
+  textTitlePlaceholder: 'Name this note',
+  textContentPlaceholder: 'Type note content...',
+  textContentLabel: 'Content',
+  addTextButton: 'Add',
+  addDocument: 'Add Data Source',
+  tabText: 'Note',
+  tabFile: 'Files',
+  tabUrl: 'Link',
+  uploadAll: 'Upload all',
+  queuedFiles: 'files queued',
+  processing: 'Processing…',
+  searchBases: 'Search bases…',
+  noDocsHint: 'Paste text, upload files, or import a URL to get started',
+  baseSettings: 'Base settings',
+  editBase: 'Edit base',
+  confirmDeleteDoc: 'Delete this document and all its chunks?',
+  uploaded: 'imported',
+  importFailed: 'import failed',
+  tooManyFiles: 'At most {count} files per selection; split the import',
+  listEndReached: 'End of list',
+  unsupportedFilesSkipped: '{count} unsupported file(s) skipped',
+  resolvingConflict: 'Resolving…',
+  fileTooLarge: '"{name}" exceeds 22MB — cannot upload (the upload API caps at ~24MB); skipped',
+  noSupportedFiles: 'No supported files in the selection (hidden files and unsupported formats are skipped)',
+  skippedFiles: 'Skipped {count} unsupported files',
+  bulkReindexSkipped: 'skipped {count} in progress',
+  bulkReindexNone: 'All selected documents are still processing — try again later',
+  dragToUpload: 'Drop to upload',
+  pdfTooLarge: 'File exceeds 100MB — cannot preview inline; download it to view',
+  pdfPreviewFailed: 'Failed to load PDF preview',
+  processorBuiltinDesc: 'Built-in processor: parses every supported format locally; scanned PDFs are OCRed automatically once the OCR models are downloaded (Settings → Local Models)',
+  processorMineruDesc: 'PDFs are uploaded to the configured MinerU cloud service. Failures may fall back to local parsing with a recorded warning. Get an API key at mineru.net.',
+  perBaseHint: 'Leave empty to use global settings',
+  uploadFile: 'Upload file',
+  uploadButton: 'Click to select files or drag them here',
+  dragHint: 'Supports PDF, DOCX, MD, XLSX, TXT, CSV',
+  importUrl: 'Import a single webpage',
+  urlPlaceholder: 'https://example.com',
+  urlDesc: 'Enter a webpage URL:',
+  urlHelp: 'The page text will be fetched and indexed automatically',
+  importUrlButton: 'Import',
+  reindex: 'Reindex',
+  reindexButton: 'Reindex',
+  reindexDone: 'reindexed',
+  refreshUrl: 'Refresh snapshot',
+  urlRefreshed: 'refreshed',
+  urlUnchanged: 'page unchanged',
+  chunks: 'Chunks',
+  preview: 'Preview',
+  rawText: 'Raw text',
+  close: 'Close',
+  search: 'Search test',
+  searchPlaceholder: 'Enter test query...',
+  searchButton: 'Search',
+  searchMode: 'Search mode',
+  modeAuto: 'Auto',
+  modeHybrid: 'Hybrid (BM25 + vector)',
+  modeVector: 'Vector',
+  modeLexical: 'Lexical',
+  threshold: 'Similarity Threshold',
+  settings: 'Settings',
+  advancedSettings: 'Advanced Settings',
+  globalConfigHint: 'How this machine parses and retrieves documents. All knowledge bases share these settings; an individual base only tunes its own retrieval counts.',
+  belongsToProject: 'Project: ',
+  knowledgeSettings: 'Knowledge settings',
+  ollamaTitle: 'Ollama models',
+  ollamaHint: 'Local embedding models come from Ollama. Install and start Ollama first; the default address is http://127.0.0.1:11434.',
+  ollamaRefresh: 'Refresh installed',
+  ollamaRefreshing: 'Refreshing...',
+  ollamaNoneInstalled: 'No models installed',
+  ollamaSuggested: 'Suggested models (click to fill)',
+  ollamaPullFailed: 'Pull failed',
+  ollamaPull: 'Pull model',
+  ollamaPullPlaceholder: 'e.g. llama3 / qwen2.5vl / nomic-embed-text',
+  globalEmbeddingHint: 'One embedding model for the whole knowledge base: vector dimensions must match, or cross-base search compares numbers that do not belong together.',
+  perBaseRetrievalHint: 'Affects only this base\'s retrieval. The parser, embedding model and other machine-wide settings live under Plugins > Settings.',
+  saving: 'Saving...',
+  saved: 'Saved',
+  embeddingProvider: 'Embedding Model',
+  providerOpenAI: 'OpenAI-compatible',
+  providerOllama: 'Ollama (local)',
+  providerNone: 'Disabled',
+  embeddingBaseUrl: 'Base URL',
+  embeddingModel: 'Model',
+  embeddingApiKey: 'API key (optional)',
+  chunkSize: 'Chunk Size',
+  chunkOverlap: 'Overlap Size',
+  topK: 'Top K',
+  retrievalTuning: 'Retrieval and context',
+  mmrDiversity: 'Diversity (MMR, 0=off)',
+  rrfVectorWeight: 'Vector fusion weight',
+  rrfVectorWeightHint: 'Relative weight of the vector lane in hybrid fusion (0.1–5, 1=balanced; raise for semantic questions)',
+  siblingChunks: 'Context stitching',
+  siblingChunksHint: 'Neighbouring chunks (±) attached to each hit (0–3, 0=off; gives answers the full paragraph)',
+  documentTools: 'Advanced · Document processing',
+  stats: 'Stats',
+  statsDocs: 'docs',
+  statsSourceDocs: 'source items',
+  statsStoredDocs: 'parsed docs',
+  statsSourceDocsTitle: 'Items tracked from the source (folders + files)',
+  statsStoredDocsTitle: 'Documents actually parsed and stored as raw copies in the cache',
+  statsChunks: 'chunks',
+  statsChars: 'chars',
+  statsTokens: '~tokens',
+  statsDims: 'vector dims',
+  dimensionProbeFailed: 'Embedding probe failed',
+  dimensionProbing: 'Probing…',
+  embedded: 'embedded',
+  notEmbedded: 'not embedded',
+  noBases: 'No knowledge bases',
+  selectBase: 'Select a knowledge base',
+  noDocuments: 'No data sources',
+  docCount: ' docs',
+  chunkCount: ' chunks',
+  tabDir: 'Directory',
+  tabPath: 'Path',
+  pathDesc: 'Absolute path to a directory or file',
+  sourcePathEdit: 'Edit source path',
+  sourcePathPrompt: 'Source path',
+  pathImportPartial: 'Import finished: {count} succeeded, {errors} failed',
+  dirPlaceholder: 'Enter a local directory path, e.g. D:\\docs\\policy',
+  importDirButton: 'Import',
+  conflictTitle: 'Same-name source',
+  conflictMessage: 'Some sources have the same name as items already in this base. How to proceed?',
+  keepAll: 'Keep both',
+  replace: 'Replace',
+  rerankModel: 'Rerank model',
+  rerankBaseUrl: 'Rerank base URL',
+  rerankApiKey: 'Rerank API key (optional)',
+  rerankHint: 'Model used to rerank initial retrieval results and improve final chunk relevance.',
+  modelLabel: 'Model',
+  elapsed: 'latency',
+  reranked: 'reranked',
+  recallTest: 'Recall Test',
+  addSource: 'Add Data Source',
+  docProcessing: 'File Processing',
+  docProcessingHint: 'Document preprocessing runs automatically during document import. Choosing the right provider can improve document parsing quality.',
+  processorBuiltin: 'Built-in parser (PDF / DOCX / PPTX / XLSX / EPUB / HTML / text)',
+  smartChunk: 'Smart Chunking',
+  smartChunkHint: 'Automatically split along Markdown structure (headings, code blocks, paragraphs) and never split inside a code block. Turn off to split purely by the separator.',
+  semanticChunk: 'Semantic chunking',
+  semanticChunkHint: 'Embed paragraphs and merge adjacent similar ones (needs an embedding provider; off = heading/paragraph chunking)',
+  semanticChunkThreshold: 'Merge threshold',
+  semanticChunkThresholdHint: 'Start a new chunk when adjacent segments fall below this cosine (default 0.75); higher = smaller, more focused chunks',
+  chunkTokenLimit: 'Chunk token limit',
+  chunkTokenLimitHint: 'Chunks above this token count split further at sentence/comma/space boundaries (0 = off); set within your local model\'s context window',
+  conflictStrategy: 'Same-name conflict',
+  conflictStrategyHint: 'When an imported file matches an existing name: rename (auto _1 suffix) / replace / keep the existing file',
+  conflictRename: 'Rename (auto _1 suffix)',
+  conflictReplace: 'Replace the old file',
+  conflictKeep: 'Keep the existing file',
+  urlRefreshHours: 'URL auto-refresh (hours)',
+  urlRefreshHoursHint: 'URL documents older than this are re-fetched and re-indexed hourly (0 = off)',
+  resumeInterrupted: 'Resume interrupted imports on restart',
+  resumeInterruptedHint: 'When off, imports interrupted by a shutdown are marked failed instead of auto re-embedding (Cherry Studio behavior)',
+  autoRetrieve: 'Auto-retrieve (pre-search user messages and inject relevant background)',
+  autoRetrieveHint: 'When on, the model automatically uses knowledge-base content for factual questions without an explicit "knowledge base" mention; when off, only on-demand calls (projectKnowledge_search tool + explicit requests)',
+  autoRetrieveWeight: 'Auto-retrieve weight (chunks this base may contribute, 0 = excluded)',
+  autoRetrieveWeightHint: 'A base contributes at most this many chunks per auto-retrieve injection (0–5, default 3); higher lets its content take more context, 0 excludes it entirely',
+  imageCaptionHint: 'Image/table captioning (optional): a vision model describes embedded PDF figures so charts become searchable',
+  imageCaptionOff: 'Off',
+  imageCaptionOpenAI: 'OpenAI-compatible vision model',
+  imageCaptionOllama: 'Ollama local vision model',
+  ollamaDesc: 'Pull models through the Ollama API (embeddings, VLMs); pulled models are selectable in the base settings (provider: Ollama). Requires Ollama to be installed and running: https://ollama.com/download',
+  ollamaInstalledTitle: 'Installed models (click a name to fill the input)',
+  ollamaNeedInstall: '(Tip: if connections keep failing, make sure Ollama is installed and running, or check the address above)',
+  ollamaRecommended: 'Recommended models (click to fill, then pull)',
+  ollamaEmbeddingHint: 'Embedding model — pick provider Ollama in the base settings and fill this name',
+  ollamaVisionHint: 'Vision model — pick Ollama for image captioning in the base settings and fill this name',
+  ollamaDelete: 'Delete this model (fails while Ollama is running it)',
+  ollamaConfirmDelete: 'Confirm delete?',
+  chunkSeparator: 'Separator',
+  chunkSeparatorHint: 'Delimiter the text is split on, in escaped form. With smart chunking on it adds a break point; with it off the text is split only by this delimiter.',
+  reset: 'Restore Defaults',
+  viewSource: 'Preview Source',
+  viewChunks: 'View Chunks',
+  more: 'More',
+  chunkChangeWarning: 'Chunking changes only apply to newly added content',
+  topKHint: 'Maximum number of document chunks returned for each retrieval. Higher values cover more content but use more context.',
+  thresholdHint: 'Similarity threshold used to filter low-relevance reranked chunks; higher is stricter.',
+  noOllamaModels: 'No installed Ollama models — pull one in Settings → Ollama Models',
+  selectModelPlaceholder: 'Select a model',
+  ollamaUnreachable: 'Cannot reach Ollama (check the address or whether it is running)',
+  embeddingSwitchWarning: '⚠ Switching the embedding model invalidates this base\'s stored vectors, so the save will be refused — rebuild via \u201cRebuild base\u201d with the new model instead (or empty the base first)',
+  staleModelSuffix: ' (not installed)',
+  openFolder: 'Open',
+  conflictDialogTitle: 'Same-name files',
+  conflictDialogMessage: '{count} files share a name with items already in this base. How to proceed?',
+  conflictKeepAll: 'Rename all (keep both)',
+  conflictReplaceAll: 'Replace existing',
+  conflictSkipped: 'same-name file(s) skipped (existing kept)',
+  localModelDownloading: 'Downloading model',
+  localModelError: 'Model load failed',
+  localModelsTitle: 'Local models and document processing',
+  localModelsDesc: 'Manage local model files, install OCR models or configure MinerU document parsing.',
+  localModelCancel: 'Cancel',
+  localRerankTimeoutMs: 'Local rerank timeout (ms)',
+  localRerankTimeoutHint: 'Includes queue wait. On timeout, retrieval order is preserved and the stuck rerank process is isolated.',
+  recallHistory: 'Search History',
+  recallEmptyTitle: 'Enter a query to start the recall test',
+  recallEmptyDesc: 'Results will show matching document chunks and scores',
+  recallSearching: 'Searching...',
+  recallResultsSuffix: 'results',
+  recallTopScore: 'Top',
+  recallRelevance: 'Relevance',
+  recallCopy: 'Copy citation',
+  recallExpand: 'Expand',
+  recallCollapse: 'Collapse',
+  recallHistoryClear: 'Clear',
+  recallHistoryRemove: 'Remove',
+  backToParent: 'Back to parent',
+  back: 'Back',
+  ready: 'Ready',
+  updatedAtText: 'Updated',
+  updatedAtColumn: 'Updated at',
+  selected: 'Selected',
+  bulkReindex: 'Reindex',
+  bulkDelete: 'Delete',
+  type: 'Type',
+  status: 'Status',
+  selectAll: 'Select all',
+  noResults: 'No results',
+  embeddingFailed: 'Embedding failed',
+  confirmBulkDelete: 'Delete the selected {count} documents and all their chunks? This cannot be undone.',
+  confirmCascadeDeleteTitle: 'Confirm cascading delete',
+  confirmCascadeDelete: 'This directory has children, so deleting it removes the whole subtree. The following will be permanently deleted:',
+  confirmCascadeBulkDeleteTitle: 'Confirm cascading delete',
+  confirmCascadeBulkDelete: 'The selection contains non-empty directories, so deleting it removes their whole subtrees. The following will be permanently deleted:',
+  cascadeImpactDirectories: 'Directories',
+  cascadeImpactFiles: 'Files',
+  cascadeImpactChunks: 'Chunks',
+  cascadeImpactSnapshots: 'Raw snapshots',
+  cascadeDeleteConfirm: 'Delete subtree',
+  syncCreated: 'Created',
+  syncUpdated: 'Updated',
+  syncDeleted: 'Deleted',
+  syncUnchanged: 'Unchanged',
+  syncFailed: 'Failed',
+  syncNoChanges: 'No changes detected',
+  lexicalOnly: 'Lexical only',
+  lexicalOnlyHint: 'Search uses keywords until an embedding model is configured.',
+  embeddingNotConfigured: 'This base uses keyword search. To enable semantic search, configure an embedding model under Plugins → Projects → Knowledge settings, then reindex.',
+  rebuildBase: 'Rebuild base',
+  rebuildHint: 'The embedding model has changed; existing vectors no longer match. Rebuild the base to regenerate vectors.',
+  previewTruncated: 'Content too large; showing the first {count} characters.',
+  chunksTruncated: 'Showing the first {loaded} of {total} chunks.',
+  chunkExpand: 'Expand chunk',
+  chunkCollapse: 'Collapse chunk',
+  chunksExpandAll: 'Expand all',
+  chunksCollapseAll: 'Collapse all',
+  firstUploadTitle: 'Upload your first data source',
+  emptyFolder: 'This folder is empty',
+  statusProcessing: 'Embedding',
+  statusParsing: 'Parsing',
+  statusPending: 'Pending',
+  errorInterrupted: 'Import was interrupted by a shutdown — reindex to resume',
+  errorDimensionMismatch: 'Embedding dimension mismatch (model switched?) — rebuild the base with the new model',
+  errorParseFailed: 'Document parse failed',
+  errorEmbeddingProvider: 'Embedding provider/model call failed',
+  statusImporting: 'Importing',
+  restoreHint: 'A new base will be created and all documents re-indexed. Optionally switch the embedding model (rebuild-with-new-model).',
+  restoreKeepModel: 'Keep the source base config',
+  modelId: 'Model ID',
+  baseUrlLabel: 'API base URL',
+  apiKeyLabel: 'API key',
+  loadMore: 'Load more',
+  kbInvocation: 'Knowledge base',
+  kbOn: 'on',
+  kbOff: 'off',
+  kbAll: 'All',
+  kbScopeHint: 'Empty = all bases',
+  kbWorkspace: 'Workspaces',
+  kbWorkspaceAll: 'All workspaces',
+  kbWorkspaceNone: 'No workspace allowed',
+  kbWorkspaceHint: "Only these workspaces may invoke the knowledge base; empty = closed everywhere. Outside the list nothing is injected and no tool call is allowed.",
+  kbWorkspaceCurrent: 'Current workspace',
+  kbWorkspaceOff: 'not allowed',
+  dragResize: 'Drag to resize',
+  loadMoreChunks: 'Load more chunks',
+  timeJustNow: 'just now',
+  timeMinutes: '{n} min ago',
+  timeHours: '{n} h ago',
+  timeDays: '{n} d ago',
+  mineruOption: 'MinerU (cloud API, uploads files)',
+  mineruHostPlaceholder: 'API Host (default https://mineru.net)',
+  visionModelPlaceholder: 'Vision model (e.g. qwen-vl-plus, gpt-4o-mini)',
+  captionBaseUrlOllamaPlaceholder: 'Ollama URL (default http://127.0.0.1:11434)',
+  captionBaseUrlPlaceholder: 'API URL (leave empty to use the embedding model URL)',
+  citationSource: ' (KB {id})',
+  error: 'Error',
+  modelIdleEconomy: "Economy",
+  modelIdleWarm: "Keep warm",
+  modelIdleResident: "Keep loaded",
+  modelFilesReady: "Model files ready",
+  modelFilesValidating: "Validating model files",
+  officialSupport: "Official support",
+  experimentalSupport: "Experimental support",
+  rerankValidating: "Validating reranker",
+  mineruPhaseAbsent: "Not deployed",
+  mineruPhaseEnvironment: "Preparing environment",
+  mineruPhaseProbe: "Checking deployment",
+  mineruPhaseReady: "Deployment ready",
+  mineruPhaseInterrupted: "Deployment interrupted",
+  pythonReasonProbe: "Interpreter probe failed",
+  pythonReasonVersion: "Unsupported Python version",
+  pythonReasonImplementation: "Unsupported Python implementation",
+  pythonReasonArchitecture: "Unsupported CPU architecture",
+  pythonReasonPrerelease: "Prerelease versions are unsupported",
+  pythonReasonThreaded: "Free-threaded builds are unsupported",
+  pythonReasonVenv: "Missing venv module",
+  pythonReasonPip: "Missing ensurepip module",
+  pythonStepInterpreter: "Check interpreter",
+  pythonStepEnvironment: "Prepare environment",
+  pythonStepDependencies: "Install dependencies",
+  pythonStepInference: "Validate inference",
+  mineruServiceRunning: "Service running",
+  mineruServiceStarting: "Starting service",
+  mineruServiceStopping: "Stopping service",
+  mineruServiceError: "Service error",
+  mineruServiceStopped: "Service stopped",
+  mineruDeployTotal: "Total size",
+  mineruDeployReuse: "Reusable",
+  mineruDeployRemaining: "Remaining download",
+  recallRetrievalFailed: "Retrieval failed",
+  recallRetrievalPartial: "Some retrieval channels failed",
+  recallLexical: "Lexical search",
+  recallVector: "Vector search",
+  modelRuntimeUnloaded: "Unloaded",
+  modelRuntimeLoading: "Loading",
+  modelRuntimeLoaded: "Loaded",
+  modelRuntimeError: "Model runtime error",
+}

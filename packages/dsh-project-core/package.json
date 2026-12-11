@@ -1,0 +1,55 @@
+{
+  "name": "@local/dsh-project-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Project container for DeepSeek Harness: named projects with multiple roots, per-project instructions, and session membership.",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/en.json": "./locale/en.json",
+    "./locale/zh.json": "./locale/zh.json",
+    "./client": "./lib/client.js",
+    "./contracts": {
+      "types": "./contracts.d.ts"
+    },
+    "./model-runtime": "./src/models/recall.js",
+    "./model-management": "./lib/models/runtime.js"
+  },
+  "files": [
+    "index.js",
+    "contracts.d.ts",
+    "src",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "lib",
+    "build-client.mjs",
+    "build-models.mjs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "optionalDependencies": {
+    "@huggingface/transformers": "4.3.1",
+    "onnxruntime-node": "1.30.0",
+    "onnxruntime-common": "1.30.0",
+    "undici": "8.11.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "scripts": {
+    "build": "node build-models.mjs && node build-client.mjs",
+    "build:client": "node build-client.mjs"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "license": "AGPL-3.0-only"
+}

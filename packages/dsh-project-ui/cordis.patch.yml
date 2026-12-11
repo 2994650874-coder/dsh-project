@@ -1,0 +1,8 @@
+# dsh-project-ui bundle patch: one host plugin row.
+#
+# The host half of this bundle serves nothing by itself; it exists so the
+# browser half (exports "./client") is scanned into window.__DSH_BOOT__ by the
+# client module system through the `dsh.client` declaration in package.json.
+- insert:
+    - id: dsh-project-ui
+      name: '@local/dsh-project-ui'

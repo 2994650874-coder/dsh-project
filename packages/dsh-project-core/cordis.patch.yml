@@ -1,0 +1,7 @@
+# dsh-project-core bundle patch: one host plugin row.
+#
+# The row is a bare plugin by package name. It owns the `projects` storage
+# domain, the project registry service and the model-facing project tools.
+- insert:
+    - id: dsh-project-core
+      name: '@local/dsh-project-core'

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Projects panel",
+    "description": "A sidebar entry and management page for projects: create a project with a primary root and extra roots, rename it, edit its instructions, and delete it.",
+    "detail": "docs/DETAIL.md"
+  }
+}

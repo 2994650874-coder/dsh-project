@@ -1,0 +1,21 @@
+# dsh-project-memory bundle patch: one host plugin row.
+#
+# Owns the versioned SQLite memory store, the four `projectMemory_*` tools, the
+# auto-recall pre-step fold and the background two-phase extraction.
+#
+# Memory is a project feature and has no machine-wide scope: `projectRegistry`
+# answers which project a session belongs to, and a session in none gets neither
+# the tools nor the auto-recall nor the prompt section. The container passes
+# `root` (the project container), so a project's memory lives at
+# `<container>/<projectId>/memory`, beside that project's knowledge rather than
+# in a shared `~/.dsh/memory` that a standalone global-memory plugin would claim.
+#
+# `embed` selects the optional semantic recall lane (Ollama). Omit it, or let
+# the endpoint be unreachable, and recall degrades to lexical-only.
+- insert:
+    - id: dsh-project-memory
+      name: '@local/dsh-project-memory'
+      config:
+        embed:
+          baseUrl: 'http://127.0.0.1:11434'
+          model: 'bge-m3:latest'

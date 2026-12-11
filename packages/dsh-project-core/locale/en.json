@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Project engine",
+    "description": "Manages project directories, session membership, and project instructions. Provides shared embedding and reranking models for Memory and Knowledge, and coordinates automatic recall.",
+    "detail": "docs/DETAIL.md"
+  }
+}
