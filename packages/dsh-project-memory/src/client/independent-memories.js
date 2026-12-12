@@ -1,5 +1,5 @@
 import React from 'react'
-import { AnchoredMenu, PanelDrawer } from './dialogs.js'
+import { AnchoredMenu, EditMemoryText } from './dialogs.js'
 import { Btn, sourceLabel } from './primitives.js'
 import { CATEGORY_LABEL } from './presentation.js'
 import { overviewCard, styles } from './styles.js'
@@ -7,7 +7,6 @@ import { FavoriteStar } from './favorites.js'
 
 const h = React.createElement
 const originLabels = { agent: '主动记忆', extraction: '自动整理' }
-const row = { display: 'flex', gap: 8, alignItems: 'flex-start', justifyContent: 'space-between' }
 const noFavorites = []
 const cardStyle = { ...overviewCard, minHeight: 202.5, padding: '16px 18px', gap: 6 }
 const previewStyle = { ...styles.ghostButton, ...styles.content, display: 'block', boxSizing: 'border-box',
@@ -101,28 +100,6 @@ export function IndependentMemories({ memories, onOpen, onEdit, onDelete, More, 
 }
 
 export function EditIndependentMemory({ memory, onClose, onSave }) {
-  const inputId = React.useId()
-  const [content, setContent] = React.useState(memory.content)
-  const [busy, setBusy] = React.useState(false)
-  const [error, setError] = React.useState('')
-  const close = () => { if (!busy) onClose() }
-  async function save() {
-    setBusy(true)
-    setError('')
-    try { await onSave(content.trim()) } catch (cause) {
-      setError(cause instanceof Error ? cause.message : String(cause))
-      setBusy(false)
-    }
-  }
-  return h(PanelDrawer, { title: '编辑记忆', floating: true, onClose: close },
-    h('label', { htmlFor: inputId, style: styles.factKey }, '记忆正文'),
-    h('textarea', { id: inputId, value: content, maxLength: 2400, disabled: busy, rows: 8,
-      style: { ...styles.button, width: '100%', boxSizing: 'border-box', resize: 'vertical', font: 'inherit', cursor: 'text' },
-      onChange: event => setContent(event.target.value) }),
-    error && h('div', { role: 'alert', style: styles.error }, error),
-    h('div', { style: { ...row, justifyContent: 'flex-end' } },
-      h(Btn, { variant: 'ghost', onClick: close, disabled: busy }, '取消'),
-      h(Btn, { onClick: () => void save(), disabled: busy || !content.trim() || content.trim() === memory.content }, busy ? '保存中…' : '保存'),
-    ),
-  )
+  return h(EditMemoryText, { title: '编辑记忆', label: '记忆正文', initialContent: memory.content,
+    maxLength: 2400, onClose, onSave })
 }

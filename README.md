@@ -18,6 +18,8 @@ dsh plugin --profile desktop add $bundle
 
 重启 DSH 后，插件列表应显示一项「项目」，其下有项目引擎、记忆和知识三个组件。需要更换同名旧安装时，先备份 DSH 数据目录，再移除旧包，把新 checkout 加到同一个 profile。
 
+源码入口、运行架构与构建命令见 [实现指南](ARCHITECTURE.md)。
+
 ## 验证
 
 ```powershell

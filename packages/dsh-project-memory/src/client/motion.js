@@ -13,6 +13,14 @@ const panelMotionCss = `
 .pm-panel-in { animation: pm-slide-in 0.24s ease-out }
 .pm-core-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(230px, 42%)), 1fr)); gap: 16px }
 .pm-core-wide { grid-column: 1 / -1 }
+.pm-core-edit-heading { min-block-size: 32px }
+.pm-core-edit {
+  display: grid; place-items: center; flex: none; inline-size: 44px; block-size: 44px;
+  margin-block: -6px; margin-inline-end: -8px; padding: 0; border: 0; border-radius: 8px;
+  background: transparent; color: var(--dsw-alias-label-secondary, #674f3b); cursor: pointer;
+}
+.pm-core-edit:hover { color: var(--dsw-alias-label-primary, #25201b); background: var(--dsw-alias-interactive-bg-hover) }
+.pm-core-edit:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4176e6); outline-offset: -4px }
 .pm-assistant-tip { position: relative; }
 .pm-assistant-tip [role="tooltip"] { position: absolute; display: none; inset-inline-end: 0; top: calc(100% + 6px);
   z-index: 20; width: min(340px, 60vw); padding: 10px 12px; border: 1px solid var(--dsw-alias-border-l2);

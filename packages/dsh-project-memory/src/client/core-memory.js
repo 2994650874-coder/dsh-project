@@ -1,6 +1,7 @@
 import React from 'react'
 import { coreContent, overviewCard, styles } from './styles.js'
 import { Btn } from './primitives.js'
+import { EditMemoryText } from './dialogs.js'
 import { ConflictChoices } from './conflict-choices.js'
 import { MemoryAssistantSettings } from './memory-assistant-settings.js'
 import { batchTurnLabel } from './turn-labels.js'
@@ -48,7 +49,7 @@ function useProjectInstructions(projectId, preview) {
     window.addEventListener('focus', refresh)
     return () => { controller.abort(); window.removeEventListener('focus', refresh) }
   }, [projectId, preview])
-  async function save(change) {
+  async function save(change, showCardError = true) {
     const signal = active.current?.signal
     revision.current++
     setBusy(true)
@@ -59,6 +60,7 @@ function useProjectInstructions(projectId, preview) {
       setData(current => ({ ...current, ...result }))
       return true
     } catch (cause) {
+      if (!showCardError) throw cause
       if (!signal?.aborted) setError(cause.message)
       return false
     } finally {
@@ -71,7 +73,7 @@ function useProjectInstructions(projectId, preview) {
 export function CoreMemory({ memories, onResolve, preview, projectId }) {
   const [busyId, setBusyId] = React.useState(null)
   const [expandedId, setExpandedId] = React.useState(null)
-  const [draft, setDraft] = React.useState(null)
+  const [editor, setEditor] = React.useState(null)
   const rules = useProjectInstructions(projectId, preview)
   const disputed = memories.filter(memory => memory.status === 'disputed' && memory.category !== 'checkpoint')
   async function choose(memory, choiceId) {
@@ -83,29 +85,28 @@ export function CoreMemory({ memories, onResolve, preview, projectId }) {
       const current = memories.filter(memory => memory.category === category && memory.status === 'active')
       const fullWidth = category === 'preference'
       const value = rules.data?.sections?.[section] ?? ''
-      const editing = draft?.section === section
       const editable = !preview && rules.data !== null
       return h('section', { key: category, className: fullWidth ? 'pm-core-wide' : undefined,
         style: { ...sectionCard, minHeight: fullWidth ? 110 : 126 }, 'aria-label': label },
-        h('div', { style: styles.cardRow },
+        h('div', { style: styles.cardRow, className: editable ? 'pm-core-edit-heading' : undefined },
           h('h3', { style: styles.title }, label),
-          editable && !editing && h(Btn, { onClick: () => setDraft({ section, value, expected: value }) }, '编辑')),
-        editing ? h('div', { style: { display: 'grid', gap: 8 } },
-          h('textarea', { 'aria-label': label, style: { ...styles.button, boxSizing: 'border-box', cursor: 'text',
-            width: '100%', minHeight: 80 }, value: draft.value,
-            onChange: event => setDraft({ ...draft, value: event.target.value }) }),
-          h('div', { style: { display: 'flex', gap: 8 } },
-            h(Btn, { disabled: rules.busy, onClick: () => setDraft(null) }, '取消'),
-            h(Btn, { disabled: rules.busy, onClick: async () => {
-              if (await rules.save({ section, operation: 'replace', instructions: draft.value, expected: draft.expected })) setDraft(null)
-            } }, '保存')))
-          : editable && h('p', { style: { ...coreContent, margin: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } }, value || empty),
+          editable && h('button', {
+            type: 'button', disabled: rules.busy, className: 'pm-core-edit', title: '编辑' + label, 'aria-label': '编辑' + label,
+            onClick: () => setEditor({ section, label, value, projectId }),
+          }, h('svg', {
+            width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+            strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true,
+          },
+            h('path', { d: 'M4 6h7m4 0h5M4 12h2m4 0h10M4 18h9m4 0h3' }),
+            h('path', { d: 'M15 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-5 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm7 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z' }),
+          ))),
+        editable && h('p', { style: { ...coreContent, margin: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } }, value || empty),
         editable && current.length > 0 && h('div', { style: styles.meta }, '整理候选'),
         current.length ? current.map(memory => h('div', { key: memory.id },
           h('div', { style: styles.cardRow },
             h('span', { style: { ...coreContent, maxInlineSize: fullWidth ? '44em' : '19em', textWrap: 'pretty' } }, memory.content),
             editable && !value.split('\n\n').includes(memory.content.trim()) && h(Btn, {
-              disabled: rules.busy || editing, onClick: () => void rules.save({ section, operation: 'append', instructions: memory.content }),
+              disabled: rules.busy, onClick: () => void rules.save({ section, operation: 'append', instructions: memory.content }),
             }, '采纳为指令'),
             memory.conflictCase?.selectedId && h('button', { type: 'button', style: styles.pill,
               title: '重新选择争议结论', 'aria-expanded': expandedId === memory.id,
@@ -117,6 +118,14 @@ export function CoreMemory({ memories, onResolve, preview, projectId }) {
           })))
           : !editable && h('p', { style: { ...coreContent, margin: 0 } }, empty),
       )
+    }),
+    editor && editor.projectId === projectId && !preview && h(EditMemoryText, {
+      key: editor.section, title: '编辑' + editor.label, label: editor.label,
+      initialContent: editor.value, allowEmpty: true, onClose: () => setEditor(null),
+      onSave: async instructions => {
+        await rules.save({ section: editor.section, operation: 'replace', instructions, expected: editor.value }, false)
+        setEditor(null)
+      },
     }),
     rules.error && h('p', { role: 'alert', className: 'pm-core-wide', style: styles.subtitle }, rules.error),
     (rules.data?.legacyText || rules.data?.legacyFile) && h('details', { className: 'pm-core-wide', style: sectionCard },

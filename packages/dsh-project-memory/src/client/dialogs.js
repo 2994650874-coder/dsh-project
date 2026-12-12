@@ -63,6 +63,33 @@ function PanelDrawer({ title, onClose, children, confirm, floating }) {
   ))
 }
 
+function EditMemoryText({ title, label, initialContent, maxLength, allowEmpty = false, onClose, onSave }) {
+  const inputId = React.useId()
+  const [content, setContent] = React.useState(initialContent)
+  const [busy, setBusy] = React.useState(false)
+  const [error, setError] = React.useState('')
+  const close = () => { if (!busy) onClose() }
+  async function save() {
+    setBusy(true)
+    setError('')
+    try { await onSave(content.trim()) } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause))
+      setBusy(false)
+    }
+  }
+  return h(PanelDrawer, { title, floating: true, onClose: close },
+    h('label', { htmlFor: inputId, style: styles.factKey }, label),
+    h('textarea', { id: inputId, value: content, maxLength, disabled: busy, rows: 8,
+      style: { ...styles.button, width: '100%', boxSizing: 'border-box', resize: 'vertical', font: 'inherit', cursor: 'text' },
+      onChange: event => setContent(event.target.value) }),
+    error && h('div', { role: 'alert', style: styles.error }, error),
+    h('div', { style: { display: 'flex', gap: 8, justifyContent: 'flex-end' } },
+      h(Btn, { variant: 'ghost', onClick: close, disabled: busy }, '取消'),
+      h(Btn, { onClick: () => void save(), disabled: busy || (!allowEmpty && !content.trim()) || content.trim() === initialContent }, busy ? '保存中…' : '保存'),
+    ),
+  )
+}
+
 function MemoryDetail({ record, titles, onClose }) {
   const detail = record.detail
   const currentVersion = detail?.version ?? record.memory.version
@@ -176,4 +203,4 @@ function BatchDetail({ record, onClose }) {
   )
 }
 
-export { AnchoredMenu, PanelDrawer, MemoryDetail, RecallTest, BatchDetail }
+export { AnchoredMenu, PanelDrawer, EditMemoryText, MemoryDetail, RecallTest, BatchDetail }

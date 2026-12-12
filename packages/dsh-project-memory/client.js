@@ -495,6 +495,46 @@ function PanelDrawer({ title, onClose, children, confirm, floating }) {
     h3("div", { style: confirm ? { display: "grid", gap: 12 } : styles.drawerBody }, children)
   ));
 }
+function EditMemoryText({ title, label, initialContent, maxLength, allowEmpty = false, onClose, onSave }) {
+  const inputId = import_react3.default.useId();
+  const [content, setContent] = import_react3.default.useState(initialContent);
+  const [busy, setBusy] = import_react3.default.useState(false);
+  const [error, setError] = import_react3.default.useState("");
+  const close = () => {
+    if (!busy) onClose();
+  };
+  async function save() {
+    setBusy(true);
+    setError("");
+    try {
+      await onSave(content.trim());
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+      setBusy(false);
+    }
+  }
+  return h3(
+    PanelDrawer,
+    { title, floating: true, onClose: close },
+    h3("label", { htmlFor: inputId, style: styles.factKey }, label),
+    h3("textarea", {
+      id: inputId,
+      value: content,
+      maxLength,
+      disabled: busy,
+      rows: 8,
+      style: { ...styles.button, width: "100%", boxSizing: "border-box", resize: "vertical", font: "inherit", cursor: "text" },
+      onChange: (event) => setContent(event.target.value)
+    }),
+    error && h3("div", { role: "alert", style: styles.error }, error),
+    h3(
+      "div",
+      { style: { display: "flex", gap: 8, justifyContent: "flex-end" } },
+      h3(Btn, { variant: "ghost", onClick: close, disabled: busy }, "\u53D6\u6D88"),
+      h3(Btn, { onClick: () => void save(), disabled: busy || !allowEmpty && !content.trim() || content.trim() === initialContent }, busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58")
+    )
+  );
+}
 function MemoryDetail({ record, titles, onClose }) {
   const detail = record.detail;
   const currentVersion = detail?.version ?? record.memory.version;
@@ -903,7 +943,6 @@ function FavoriteReplyAction({ sessionId, messageId }) {
 // src/client/independent-memories.js
 var h6 = import_react6.default.createElement;
 var originLabels = { agent: "\u4E3B\u52A8\u8BB0\u5FC6", extraction: "\u81EA\u52A8\u6574\u7406" };
-var row = { display: "flex", gap: 8, alignItems: "flex-start", justifyContent: "space-between" };
 var noFavorites = [];
 var cardStyle = { ...overviewCard, minHeight: 202.5, padding: "16px 18px", gap: 6 };
 var previewStyle = {
@@ -1128,44 +1167,14 @@ function IndependentMemories({
   );
 }
 function EditIndependentMemory({ memory, onClose, onSave }) {
-  const inputId = import_react6.default.useId();
-  const [content, setContent] = import_react6.default.useState(memory.content);
-  const [busy, setBusy] = import_react6.default.useState(false);
-  const [error, setError] = import_react6.default.useState("");
-  const close = () => {
-    if (!busy) onClose();
-  };
-  async function save() {
-    setBusy(true);
-    setError("");
-    try {
-      await onSave(content.trim());
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : String(cause));
-      setBusy(false);
-    }
-  }
-  return h6(
-    PanelDrawer,
-    { title: "\u7F16\u8F91\u8BB0\u5FC6", floating: true, onClose: close },
-    h6("label", { htmlFor: inputId, style: styles.factKey }, "\u8BB0\u5FC6\u6B63\u6587"),
-    h6("textarea", {
-      id: inputId,
-      value: content,
-      maxLength: 2400,
-      disabled: busy,
-      rows: 8,
-      style: { ...styles.button, width: "100%", boxSizing: "border-box", resize: "vertical", font: "inherit", cursor: "text" },
-      onChange: (event) => setContent(event.target.value)
-    }),
-    error && h6("div", { role: "alert", style: styles.error }, error),
-    h6(
-      "div",
-      { style: { ...row, justifyContent: "flex-end" } },
-      h6(Btn, { variant: "ghost", onClick: close, disabled: busy }, "\u53D6\u6D88"),
-      h6(Btn, { onClick: () => void save(), disabled: busy || !content.trim() || content.trim() === memory.content }, busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58")
-    )
-  );
+  return h6(EditMemoryText, {
+    title: "\u7F16\u8F91\u8BB0\u5FC6",
+    label: "\u8BB0\u5FC6\u6B63\u6587",
+    initialContent: memory.content,
+    maxLength: 2400,
+    onClose,
+    onSave
+  });
 }
 
 // src/client/browser.js
@@ -1587,7 +1596,7 @@ function useProjectInstructions(projectId, preview) {
       window.removeEventListener("focus", refresh);
     };
   }, [projectId, preview]);
-  async function save(change) {
+  async function save(change, showCardError = true) {
     const signal = active.current?.signal;
     revision.current++;
     setBusy(true);
@@ -1598,6 +1607,7 @@ function useProjectInstructions(projectId, preview) {
       setData((current) => ({ ...current, ...result }));
       return true;
     } catch (cause) {
+      if (!showCardError) throw cause;
       if (!signal?.aborted) setError(cause.message);
       return false;
     } finally {
@@ -1609,7 +1619,7 @@ function useProjectInstructions(projectId, preview) {
 function CoreMemory({ memories, onResolve, preview, projectId }) {
   const [busyId, setBusyId] = import_react11.default.useState(null);
   const [expandedId, setExpandedId] = import_react11.default.useState(null);
-  const [draft, setDraft] = import_react11.default.useState(null);
+  const [editor, setEditor] = import_react11.default.useState(null);
   const rules = useProjectInstructions(projectId, preview);
   const disputed = memories.filter((memory) => memory.status === "disputed" && memory.category !== "checkpoint");
   async function choose(memory, choiceId) {
@@ -1627,7 +1637,6 @@ function CoreMemory({ memories, onResolve, preview, projectId }) {
       const current = memories.filter((memory) => memory.category === category && memory.status === "active");
       const fullWidth = category === "preference";
       const value = rules.data?.sections?.[section] ?? "";
-      const editing = draft?.section === section;
       const editable = !preview && rules.data !== null;
       return h11(
         "section",
@@ -1639,34 +1648,33 @@ function CoreMemory({ memories, onResolve, preview, projectId }) {
         },
         h11(
           "div",
-          { style: styles.cardRow },
+          { style: styles.cardRow, className: editable ? "pm-core-edit-heading" : void 0 },
           h11("h3", { style: styles.title }, label),
-          editable && !editing && h11(Btn, { onClick: () => setDraft({ section, value, expected: value }) }, "\u7F16\u8F91")
-        ),
-        editing ? h11(
-          "div",
-          { style: { display: "grid", gap: 8 } },
-          h11("textarea", {
-            "aria-label": label,
-            style: {
-              ...styles.button,
-              boxSizing: "border-box",
-              cursor: "text",
-              width: "100%",
-              minHeight: 80
+          editable && h11("button", {
+            type: "button",
+            disabled: rules.busy,
+            className: "pm-core-edit",
+            title: "\u7F16\u8F91" + label,
+            "aria-label": "\u7F16\u8F91" + label,
+            onClick: () => setEditor({ section, label, value, projectId })
+          }, h11(
+            "svg",
+            {
+              width: 18,
+              height: 18,
+              viewBox: "0 0 24 24",
+              fill: "none",
+              stroke: "currentColor",
+              strokeWidth: 1.6,
+              strokeLinecap: "round",
+              strokeLinejoin: "round",
+              "aria-hidden": true
             },
-            value: draft.value,
-            onChange: (event) => setDraft({ ...draft, value: event.target.value })
-          }),
-          h11(
-            "div",
-            { style: { display: "flex", gap: 8 } },
-            h11(Btn, { disabled: rules.busy, onClick: () => setDraft(null) }, "\u53D6\u6D88"),
-            h11(Btn, { disabled: rules.busy, onClick: async () => {
-              if (await rules.save({ section, operation: "replace", instructions: draft.value, expected: draft.expected })) setDraft(null);
-            } }, "\u4FDD\u5B58")
-          )
-        ) : editable && h11("p", { style: { ...coreContent, margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, value || empty),
+            h11("path", { d: "M4 6h7m4 0h5M4 12h2m4 0h10M4 18h9m4 0h3" }),
+            h11("path", { d: "M15 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-5 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm7 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" })
+          ))
+        ),
+        editable && h11("p", { style: { ...coreContent, margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, value || empty),
         editable && current.length > 0 && h11("div", { style: styles.meta }, "\u6574\u7406\u5019\u9009"),
         current.length ? current.map((memory) => h11(
           "div",
@@ -1676,7 +1684,7 @@ function CoreMemory({ memories, onResolve, preview, projectId }) {
             { style: styles.cardRow },
             h11("span", { style: { ...coreContent, maxInlineSize: fullWidth ? "44em" : "19em", textWrap: "pretty" } }, memory.content),
             editable && !value.split("\n\n").includes(memory.content.trim()) && h11(Btn, {
-              disabled: rules.busy || editing,
+              disabled: rules.busy,
               onClick: () => void rules.save({ section, operation: "append", instructions: memory.content })
             }, "\u91C7\u7EB3\u4E3A\u6307\u4EE4"),
             memory.conflictCase?.selectedId && h11("button", {
@@ -1697,6 +1705,18 @@ function CoreMemory({ memories, onResolve, preview, projectId }) {
           })
         )) : !editable && h11("p", { style: { ...coreContent, margin: 0 } }, empty)
       );
+    }),
+    editor && editor.projectId === projectId && !preview && h11(EditMemoryText, {
+      key: editor.section,
+      title: "\u7F16\u8F91" + editor.label,
+      label: editor.label,
+      initialContent: editor.value,
+      allowEmpty: true,
+      onClose: () => setEditor(null),
+      onSave: async (instructions) => {
+        await rules.save({ section: editor.section, operation: "replace", instructions, expected: editor.value }, false);
+        setEditor(null);
+      }
     }),
     rules.error && h11("p", { role: "alert", className: "pm-core-wide", style: styles.subtitle }, rules.error),
     (rules.data?.legacyText || rules.data?.legacyFile) && h11(
@@ -2842,6 +2862,14 @@ var panelMotionCss = `
 .pm-panel-in { animation: pm-slide-in 0.24s ease-out }
 .pm-core-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(230px, 42%)), 1fr)); gap: 16px }
 .pm-core-wide { grid-column: 1 / -1 }
+.pm-core-edit-heading { min-block-size: 32px }
+.pm-core-edit {
+  display: grid; place-items: center; flex: none; inline-size: 44px; block-size: 44px;
+  margin-block: -6px; margin-inline-end: -8px; padding: 0; border: 0; border-radius: 8px;
+  background: transparent; color: var(--dsw-alias-label-secondary, #674f3b); cursor: pointer;
+}
+.pm-core-edit:hover { color: var(--dsw-alias-label-primary, #25201b); background: var(--dsw-alias-interactive-bg-hover) }
+.pm-core-edit:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4176e6); outline-offset: -4px }
 .pm-assistant-tip { position: relative; }
 .pm-assistant-tip [role="tooltip"] { position: absolute; display: none; inset-inline-end: 0; top: calc(100% + 6px);
   z-index: 20; width: min(340px, 60vw); padding: 10px 12px; border: 1px solid var(--dsw-alias-border-l2);
